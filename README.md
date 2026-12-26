@@ -6,7 +6,7 @@ React/Vite single-page resume site (MUI) with multi-profile views, animated intr
 - Multi-profile resume data (Code Monkey + employer-facing variants) with job summaries, bullets, and job-level skills chips.
 - Background underlay using `assets/backgrounds/new-bg-0028.png`, optional matrix overlay toggle (auto-disabled on mobile/reduced-motion), fade-in loader for the backdrop, and animated intro text (per-character spin-in via anime.js).
 - Sections: intro, profile selector, summary, experience, and skills.
-- Gemini chat drawer with a sticky top-right toggle (auto-opens on first visit) plus build scripts for resume chat data and export stubs.
+- Optional Gemini chat drawer with a sticky top-right toggle (off by default) plus build scripts for resume chat data and export stubs.
 - Resume download links (HTML/PDF/DOCX/TXT) surfaced in the UI; dev server can serve built exports from `dist/resume`.
 
 ## Run & Build
@@ -53,6 +53,8 @@ React/Vite single-page resume site (MUI) with multi-profile views, animated intr
 - Chat UI: `ChatDrawer.jsx` and `ChatToggleButton.jsx` (sticky/pulsing toggle).
 
 ## Chat (optional)
+- Set `CHAT_ENABLED` in `src/siteConfig.js` and rebuild. The default is `false`. The disabled build excludes the chat widget, skips its storage and first-visit logic, and makes no chat requests. It leaves the Worker and existing browser history alone.
+- To restore chat, verify the proxy is available, set the switch to `true`, and deploy the rebuilt site to `gh-pages`. First-time visitors will see the drawer automatically. Returning visitors can use the toggle.
 - Gemini client: `src/llm/geminiHttpClient.js`; UI: `src/components/ChatDrawer.jsx`, `ChatToggleButton.jsx`.
 - Preferred: use a Cloudflare Worker proxy to hide the Gemini key. Set `VITE_GEMINI_PROXY_URL` in `.env.local`. If you must call Gemini directly in local dev, set `VITE_GEMINI_API_KEY` in `.env.local`. Do not ship builds with a real key—omit `.env.local` for production; the app will default to the proxy URL.
 - Resume chat payload is generated at build (`scripts/build-resume-chat-data.js`).
