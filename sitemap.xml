@@ -4,7 +4,13 @@
     <loc>https://zekenaulty.github.io/</loc>
   </url>
   <url>
+    <loc>https://zekenaulty.github.io/coppermine/</loc>
+  </url>
+  <url>
     <loc>https://zekenaulty.github.io/resume/code-monkey/</loc>
+  </url>
+  <url>
+    <loc>https://zekenaulty.github.io/resume/ai-systems/</loc>
   </url>
   <url>
     <loc>https://zekenaulty.github.io/resume/backend-modernization/</loc>
@@ -14,6 +20,9 @@
   </url>
   <url>
     <loc>https://zekenaulty.github.io/resume/fullstack-dotnet/</loc>
+  </url>
+  <url>
+    <loc>https://zekenaulty.github.io/resume/senior-dotnet/</loc>
   </url>
   <url>
     <loc>https://zekenaulty.github.io/resume/solution-architect/</loc>

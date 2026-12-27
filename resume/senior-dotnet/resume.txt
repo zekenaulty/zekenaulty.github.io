@@ -1,0 +1,81 @@
+Zeke Naulty
+Senior Software Engineer / .NET
+Fairhope, Alabama
+https://zekenaulty.github.io/
+https://github.com/zekenaulty
+https://www.linkedin.com/in/zekenaulty/
+https://github.com/zekenaulty/Agentica
+https://zekenaulty.github.io/coppermine/
+
+I have over a decade of professional .NET experience. At Storable I built services that processed insurance coverage in the background. At iAdvantage I led a move to Azure while the team continued to develop and validate laboratory software.
+
+My independent work on Agentica explores a familiar service reliability problem. If a provider drops the connection after it reports usage, what can the client safely retry?
+
+TECHNICAL SKILLS
+C#, .NET, ASP.NET Web API, Entity Framework, SQL Server, PostgreSQL, Oracle, PL/SQL, Hangfire, Azure DevOps, WinForms, Integration testing
+
+INDEPENDENT WORK
+
+EvoDev  |  2024 - Present
+Independent AI Researcher  |  Fairhope, AL
+- Design and test Agentica, a .NET 10 runtime, with AI coding tools. Tests across five providers check that interrupted streams retain reported usage without signaling success.
+- Use automated tests to distinguish a cancelled request from a failed response and check that a retry does not send the same request twice.
+
+PROFESSIONAL EXPERIENCE
+
+Storable  |  Feb 2021 - Dec 2022
+Software Engineer II  |  Cary, NC / Remote
+- Built .NET Core services for insurance auto-protection using Hangfire for background jobs and Entity Framework with PostgreSQL and SQL Server.
+- Introduced unit testing patterns for existing WinForms code and taught them to the team.
+
+iAdvantage Software, Inc.  |  Mar 2017 - Jan 2021
+Lead Developer  |  Cary, NC
+- Designed an Entity Framework layer that selected the correct Oracle schema at sign-in across approximately 27 tenant schemas.
+- Migrated scientific studies between Oracle environments. Mapped worksheet metadata, generated schema changes and remapped references when primary keys changed.
+- Led the move from on-premises hosting to Azure while development and Good Laboratory Practices (GLP) validation continued. Managed builds and releases in Azure DevOps.
+
+EvoDev  |  Sep 2016 - Feb 2017
+Independent Contractor
+- Researched and developed desktop and web applications.
+
+Prestage Farms  |  Feb 2016 - Sep 2016
+Programmer/Analyst  |  Clinton, NC
+- Led six developers and three QA testers in consolidating eight or more VB6 modules into one WinForms application. Delivered about three months early.
+- Identified recurring VB6 patterns with the team and built tools to convert them to VB.NET while preserving accounting rules.
+
+Rural Sourcing, Inc.  |  Aug 2013 - Feb 2016
+Senior Software Developer  |  Augusta, GA
+- Delivered C#, ASP.NET, WinForms and SQL Server applications for multiple clients. Estimated work and coordinated project milestones.
+
+EvoDev  |  Jan 2011 - Jul 2013
+Independent Contractor
+- Researched and developed desktop and web applications.
+
+Solid Earth Inc.  |  Jan 2007 - Jan 2011
+Application Developer/Architect  |  Huntsville, AL
+- Built a C# RETS client and server. The client read listing metadata, generated Oracle staging tables and mapped data into production using up to 12 concurrent tasks.
+- Used XML configuration to customize ASP.NET sites for individual multiple listing services without recompiling.
+
+Not Rocket Science  |  Feb 2005 - Oct 2005
+Programmer/Analyst  |  Covington, LA
+- Developed an ASP.NET backend for tracking shipments and tugboats and a C# mobile application for law enforcement.
+
+PK Promotions  |  Jun 2004 - Jan 2005
+Web Developer/Consultant  |  Biloxi, MS
+- Built ASP and SQL Server tools for tracking orders, production and product changes.
+
+Rainmaker Advertising & Design  |  Apr 2001 - Oct 2002
+Design Consultant  |  Biloxi, MS
+- Developed desktop and web applications with Visual Basic, ASP, Access and SQL Server.
+
+Hancock Bank  |  Jan 2001 - Aug 2001
+Programmer/Analyst I  |  Gulfport, MS
+- Built banking applications and reporting tools using DB2, Access and SQL Server.
+
+Litton Avondale Inc.  |  Mar 1999 - Dec 2000
+Engineering Application Developer  |  New Orleans, LA
+- Built a scripting environment for converting 3D shipbuilding geometry into 2D drawings.
+
+Computer Specialist  |  Mar 1999 - Mar 2000
+Technician/Programmer  |  Bay St. Louis, MS
+- Repaired PCs and developed small business applications.
