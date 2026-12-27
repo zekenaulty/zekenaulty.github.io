@@ -1,6 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import {
-  Box,
   Container,
   CssBaseline,
   Stack,
@@ -16,10 +15,11 @@ import SummarySection from './components/SummarySection.jsx';
 import ExperienceSection from './components/ExperienceSection.jsx';
 import SkillsSection from './components/SkillsSection.jsx';
 import HomeIntroSection from './components/HomeIntroSection.jsx';
-import ChatDrawer from './components/ChatDrawer.jsx';
-import ChatToggleButton from './components/ChatToggleButton.jsx';
+import { CHAT_ENABLED } from './siteConfig.js';
 import { useProfileView } from './hooks/useProfileView.js';
 import { resumeData } from './data/resume/index.js';
+
+const ResumeChat = CHAT_ENABLED ? lazy(() => import('./components/ResumeChat.jsx')) : null;
 
 const theme = createTheme({
   palette: {
@@ -79,7 +79,6 @@ function App() {
     resumeData.profiles.defaultProfileId,
   );
   const [matrixEnabled, setMatrixEnabled] = useState(getInitialMatrixState);
-  const [isChatOpen, setIsChatOpen] = useState(false);
   const [matrixHelperText, setMatrixHelperText] = useState('');
 
   const { headline, about, experiences, skillsPrimary, skillsSecondary, profile, skills } =
@@ -89,15 +88,6 @@ function App() {
     () => deriveOtherSkills(skills, skillsPrimary, skillsSecondary),
     [skills, skillsPrimary, skillsSecondary],
   );
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const hasOpened = window.localStorage?.getItem('chat-opened-once');
-    if (!hasOpened) {
-      setIsChatOpen(true);
-      window.localStorage.setItem('chat-opened-once', '1');
-    }
-  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -118,20 +108,11 @@ function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <BackgroundLayer matrixEnabled={matrixEnabled} />
-      <ChatDrawer isOpen={isChatOpen} onClose={() => setIsChatOpen(false)} />
-      <Box
-        sx={{
-          position: 'fixed',
-          top: { xs: 14, sm: 18 },
-          right: { xs: 12, sm: 24 },
-          zIndex: (theme) => theme.zIndex.modal + 4,
-          pointerEvents: 'none',
-        }}
-      >
-        <Box sx={{ pointerEvents: 'auto' }}>
-          <ChatToggleButton isOpen={isChatOpen} onClick={() => setIsChatOpen((open) => !open)} />
-        </Box>
-      </Box>
+      {ResumeChat && (
+        <Suspense fallback={null}>
+          <ResumeChat />
+        </Suspense>
+      )}
       <HomeIntroSection />
       <Container maxWidth="lg" sx={{ py: 6, position: 'relative', zIndex: 1, background: 'transparent' }}>
         <Stack spacing={4}>
