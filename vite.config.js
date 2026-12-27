@@ -128,6 +128,7 @@ const buildStaticHomepageFallback = () => {
         <h2>${escapeHtml(view.headline)}</h2>
         <p class="static-meta">${escapeHtml(contact.location)} / Remote</p>
         <nav><a href="#profiles">View résumé</a> &nbsp;
+          <a href="/coppermine/">Coppermine case study</a> &nbsp;
           <a href="${escapeHtml(contact.github)}">GitHub</a> &nbsp;
           <a href="${escapeHtml(contact.linkedin)}">LinkedIn</a>
         </nav>

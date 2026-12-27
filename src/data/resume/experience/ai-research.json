@@ -26,7 +26,11 @@
     "Built Cognition, a .NET 9 application that checks limits before dispatching work, stores task state with EF Core and publishes completion events through Rebus.",
     "Developed BookForge in Python to resume long writing workflows from saved state, validate intermediate results and manage prompt budgets.",
     "Work across an ASP.NET Core backend and a React and TypeScript interface in Cognition, with SignalR for live updates.",
-    "Use automated tests to distinguish a cancelled request from a failed response and check that a retry does not send the same request twice."
+    "Use automated tests to distinguish a cancelled request from a failed response and check that a retry does not send the same request twice.",
+    "Define how Agentica handles sensitive tool calls. An approval covers one attempt with specific inputs. A retry needs fresh authorization.",
+    "Design memory retrieval around source ownership and perspective. Agentica rechecks the source after ranking matches and returns an exact quote with its origin.",
+    "Direct distributed QA for Coppermine. I set priorities and approve assignments. AI agents coordinate changes, implement fixes and compare client captures with server state.",
+    "Design Agentica’s .NET 10 runtime and supervise AI-assisted implementation. The runtime validates plans before dispatch and records tool outcomes for inspection."
   ],
   "independent": true
 }

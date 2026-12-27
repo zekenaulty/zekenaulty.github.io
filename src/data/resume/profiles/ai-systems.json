@@ -1,0 +1,57 @@
+{
+  "id": "ai-systems",
+  "label": "Agent infrastructure",
+  "kind": "employer-facing",
+  "published": true,
+  "headline": "AI Systems Engineer / Agent Infrastructure",
+  "aboutKey": "about-ai-systems",
+  "bulletSelection": {
+    "ai-research": [
+      8,
+      5,
+      6,
+      7
+    ],
+    "storable": [
+      1,
+      0
+    ],
+    "iadvantage": [
+      1,
+      4
+    ],
+    "prestage-farms": [
+      0,
+      3
+    ],
+    "rural-sourcing": [
+      1
+    ],
+    "solid-earth": [
+      0,
+      1
+    ],
+    "not-rocket-science": [
+      0
+    ],
+    "litton-avondale": [
+      0
+    ]
+  },
+  "skillsPrimary": [
+    "C#",
+    ".NET 10",
+    "Multi-agent orchestration",
+    "Tool authorization",
+    "Semantic memory",
+    "Distributed QA"
+  ],
+  "skillsSecondary": [
+    "Python",
+    "PostgreSQL",
+    "EF Core",
+    "Rebus",
+    "GitHub Actions",
+    "Integration testing"
+  ]
+}

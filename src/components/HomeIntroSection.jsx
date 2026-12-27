@@ -45,6 +45,9 @@ export default function HomeIntroSection({ headline }) {
           <Button href="/resume/backend-modernization/" variant="outlined" sx={{ textTransform: 'none', color: '#d3e4ff' }}>
             Backend résumé
           </Button>
+          <Button href="/coppermine/" variant="outlined" sx={{ textTransform: 'none', color: '#d3e4ff' }}>
+            Coppermine case study
+          </Button>
         </Stack>
         <Stack direction="row" spacing={3} sx={{ pt: 0.75 }}>
           <Link href={contact.github} underline="hover" color="primary.light">GitHub</Link>

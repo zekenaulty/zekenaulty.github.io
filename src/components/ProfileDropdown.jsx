@@ -34,7 +34,7 @@ function ProfileDropdown({ profiles, value, onChange }) {
         }}
       >
         {profiles.map((profile) => (
-          <MenuItem key={profile.id} value={profile.id} divider>
+          <MenuItem key={profile.id} value={profile.id} divider sx={{ whiteSpace: 'normal' }}>
             <Box>
               <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
                 {profile.label}

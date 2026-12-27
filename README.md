@@ -21,7 +21,7 @@ Run `npm test` for offline checks of the public timeline, private exports, provi
 
 ## Search indexing
 - `public/robots.txt` allows all crawlers and points to `https://zekenaulty.github.io/sitemap.xml`.
-- `public/sitemap.xml` is generated during builds from the homepage plus published resume profiles only.
+- `public/sitemap.xml` is generated during builds from the homepage, the Coppermine case study and published resume profiles.
 - `vite.config.js` injects crawlable resume content, canonical metadata, JSON-LD, and optional Google Search Console verification into the built homepage.
 - To verify a Search Console URL-prefix property by HTML file, place Google's verification file in `public/` so it deploys at the site root.
 - To verify by meta tag, set `GOOGLE_SITE_VERIFICATION` or `VITE_GOOGLE_SITE_VERIFICATION` in `.env.local` before building. Do not commit the meta tag token.
@@ -86,5 +86,5 @@ Run `npm test` for offline checks of the public timeline, private exports, provi
 
 ## Notes
 - Background image paths use `import.meta.env.BASE_URL` for GitHub Pages compatibility.
-- The intro links to the profile controls and the backend résumé. Matrix toggle lives in the header bar.
+- The intro links to the profile controls, the backend résumé and the [Coppermine case study](public/coppermine/index.html). Matrix toggle lives in the header bar.
 - `vite.config.js` injects a build-time static homepage fallback plus JSON-LD so crawlers and non-JavaScript readers can see the default resume content without server-side rendering.

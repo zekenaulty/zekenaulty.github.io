@@ -2,10 +2,12 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import {
   Container,
   CssBaseline,
+  Link,
   Stack,
   ThemeProvider,
   createTheme,
 } from '@mui/material';
+import { workSamples } from './data/resume/workSamples.js';
 import BackgroundLayer from './components/BackgroundLayer.jsx';
 import ProfileDropdown from './components/ProfileDropdown.jsx';
 import ResumeDownloadLinks from './components/ResumeDownloadLinks.jsx';
@@ -110,6 +112,14 @@ function App() {
           <ResumeDownloadLinks profileId={profile.id} profileLabel={profile.label} />
 
           <SummarySection key={profile.id} headline={headline} profileLabel={profile.label} paragraphs={about?.paragraphs} />
+
+          {workSamples(profile).length > 0 && (
+            <Stack direction="row" useFlexGap flexWrap="wrap" spacing={2}>
+              {workSamples(profile).map(({ label, url }) => (
+                <Link key={url} href={url} color="primary.light">{label}</Link>
+              ))}
+            </Stack>
+          )}
 
           <ExperienceSection experiences={experiences} />
 

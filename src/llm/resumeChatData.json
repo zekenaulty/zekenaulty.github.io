@@ -31,7 +31,11 @@
           "Built Cognition, a .NET 9 application that checks limits before dispatching work, stores task state with EF Core and publishes completion events through Rebus.",
           "Developed BookForge in Python to resume long writing workflows from saved state, validate intermediate results and manage prompt budgets.",
           "Work across an ASP.NET Core backend and a React and TypeScript interface in Cognition, with SignalR for live updates.",
-          "Use automated tests to distinguish a cancelled request from a failed response and check that a retry does not send the same request twice."
+          "Use automated tests to distinguish a cancelled request from a failed response and check that a retry does not send the same request twice.",
+          "Define how Agentica handles sensitive tool calls. An approval covers one attempt with specific inputs. A retry needs fresh authorization.",
+          "Design memory retrieval around source ownership and perspective. Agentica rechecks the source after ranking matches and returns an exact quote with its origin.",
+          "Direct distributed QA for Coppermine. I set priorities and approve assignments. AI agents coordinate changes, implement fixes and compare client captures with server state.",
+          "Design Agentica’s .NET 10 runtime and supervise AI-assisted implementation. The runtime validates plans before dispatch and records tool outcomes for inspection."
         ],
         "independent": true
       },
@@ -545,6 +549,119 @@
           ]
         },
         {
+          "id": "senior-dotnet",
+          "label": "Commercial software",
+          "kind": "employer-facing",
+          "published": true,
+          "headline": "Senior Software Engineer / .NET",
+          "aboutKey": "about-senior-dotnet",
+          "bulletSelection": {
+            "ai-research": [
+              0,
+              4
+            ],
+            "storable": [
+              0,
+              1
+            ],
+            "iadvantage": [
+              0,
+              1,
+              2
+            ],
+            "prestage-farms": [
+              0,
+              1
+            ],
+            "rural-sourcing": [
+              0
+            ],
+            "solid-earth": [
+              0,
+              1
+            ],
+            "not-rocket-science": [
+              0
+            ],
+            "litton-avondale": [
+              0
+            ]
+          },
+          "skillsPrimary": [
+            "C#",
+            ".NET",
+            "ASP.NET Web API",
+            "Entity Framework",
+            "SQL Server",
+            "PostgreSQL"
+          ],
+          "skillsSecondary": [
+            "Oracle",
+            "PL/SQL",
+            "Hangfire",
+            "Azure DevOps",
+            "WinForms",
+            "Integration testing"
+          ]
+        },
+        {
+          "id": "ai-systems",
+          "label": "Agent infrastructure",
+          "kind": "employer-facing",
+          "published": true,
+          "headline": "AI Systems Engineer / Agent Infrastructure",
+          "aboutKey": "about-ai-systems",
+          "bulletSelection": {
+            "ai-research": [
+              8,
+              5,
+              6,
+              7
+            ],
+            "storable": [
+              1,
+              0
+            ],
+            "iadvantage": [
+              1,
+              4
+            ],
+            "prestage-farms": [
+              0,
+              3
+            ],
+            "rural-sourcing": [
+              1
+            ],
+            "solid-earth": [
+              0,
+              1
+            ],
+            "not-rocket-science": [
+              0
+            ],
+            "litton-avondale": [
+              0
+            ]
+          },
+          "skillsPrimary": [
+            "C#",
+            ".NET 10",
+            "Multi-agent orchestration",
+            "Tool authorization",
+            "Semantic memory",
+            "Distributed QA"
+          ],
+          "skillsSecondary": [
+            "Python",
+            "PostgreSQL",
+            "EF Core",
+            "Rebus",
+            "GitHub Actions",
+            "Integration testing"
+          ]
+        },
+        {
           "id": "backend-modernization",
           "label": "Backend and modernization",
           "kind": "employer-facing",
@@ -821,6 +938,119 @@
             "Hangfire",
             "Azure DevOps",
             "Unit testing"
+          ]
+        },
+        {
+          "id": "senior-dotnet",
+          "label": "Commercial software",
+          "kind": "employer-facing",
+          "published": true,
+          "headline": "Senior Software Engineer / .NET",
+          "aboutKey": "about-senior-dotnet",
+          "bulletSelection": {
+            "ai-research": [
+              0,
+              4
+            ],
+            "storable": [
+              0,
+              1
+            ],
+            "iadvantage": [
+              0,
+              1,
+              2
+            ],
+            "prestage-farms": [
+              0,
+              1
+            ],
+            "rural-sourcing": [
+              0
+            ],
+            "solid-earth": [
+              0,
+              1
+            ],
+            "not-rocket-science": [
+              0
+            ],
+            "litton-avondale": [
+              0
+            ]
+          },
+          "skillsPrimary": [
+            "C#",
+            ".NET",
+            "ASP.NET Web API",
+            "Entity Framework",
+            "SQL Server",
+            "PostgreSQL"
+          ],
+          "skillsSecondary": [
+            "Oracle",
+            "PL/SQL",
+            "Hangfire",
+            "Azure DevOps",
+            "WinForms",
+            "Integration testing"
+          ]
+        },
+        {
+          "id": "ai-systems",
+          "label": "Agent infrastructure",
+          "kind": "employer-facing",
+          "published": true,
+          "headline": "AI Systems Engineer / Agent Infrastructure",
+          "aboutKey": "about-ai-systems",
+          "bulletSelection": {
+            "ai-research": [
+              8,
+              5,
+              6,
+              7
+            ],
+            "storable": [
+              1,
+              0
+            ],
+            "iadvantage": [
+              1,
+              4
+            ],
+            "prestage-farms": [
+              0,
+              3
+            ],
+            "rural-sourcing": [
+              1
+            ],
+            "solid-earth": [
+              0,
+              1
+            ],
+            "not-rocket-science": [
+              0
+            ],
+            "litton-avondale": [
+              0
+            ]
+          },
+          "skillsPrimary": [
+            "C#",
+            ".NET 10",
+            "Multi-agent orchestration",
+            "Tool authorization",
+            "Semantic memory",
+            "Distributed QA"
+          ],
+          "skillsSecondary": [
+            "Python",
+            "PostgreSQL",
+            "EF Core",
+            "Rebus",
+            "GitHub Actions",
+            "Integration testing"
           ]
         },
         {
@@ -1102,6 +1332,119 @@
             "Unit testing"
           ]
         },
+        "senior-dotnet": {
+          "id": "senior-dotnet",
+          "label": "Commercial software",
+          "kind": "employer-facing",
+          "published": true,
+          "headline": "Senior Software Engineer / .NET",
+          "aboutKey": "about-senior-dotnet",
+          "bulletSelection": {
+            "ai-research": [
+              0,
+              4
+            ],
+            "storable": [
+              0,
+              1
+            ],
+            "iadvantage": [
+              0,
+              1,
+              2
+            ],
+            "prestage-farms": [
+              0,
+              1
+            ],
+            "rural-sourcing": [
+              0
+            ],
+            "solid-earth": [
+              0,
+              1
+            ],
+            "not-rocket-science": [
+              0
+            ],
+            "litton-avondale": [
+              0
+            ]
+          },
+          "skillsPrimary": [
+            "C#",
+            ".NET",
+            "ASP.NET Web API",
+            "Entity Framework",
+            "SQL Server",
+            "PostgreSQL"
+          ],
+          "skillsSecondary": [
+            "Oracle",
+            "PL/SQL",
+            "Hangfire",
+            "Azure DevOps",
+            "WinForms",
+            "Integration testing"
+          ]
+        },
+        "ai-systems": {
+          "id": "ai-systems",
+          "label": "Agent infrastructure",
+          "kind": "employer-facing",
+          "published": true,
+          "headline": "AI Systems Engineer / Agent Infrastructure",
+          "aboutKey": "about-ai-systems",
+          "bulletSelection": {
+            "ai-research": [
+              8,
+              5,
+              6,
+              7
+            ],
+            "storable": [
+              1,
+              0
+            ],
+            "iadvantage": [
+              1,
+              4
+            ],
+            "prestage-farms": [
+              0,
+              3
+            ],
+            "rural-sourcing": [
+              1
+            ],
+            "solid-earth": [
+              0,
+              1
+            ],
+            "not-rocket-science": [
+              0
+            ],
+            "litton-avondale": [
+              0
+            ]
+          },
+          "skillsPrimary": [
+            "C#",
+            ".NET 10",
+            "Multi-agent orchestration",
+            "Tool authorization",
+            "Semantic memory",
+            "Distributed QA"
+          ],
+          "skillsSecondary": [
+            "Python",
+            "PostgreSQL",
+            "EF Core",
+            "Rebus",
+            "GitHub Actions",
+            "Integration testing"
+          ]
+        },
         "backend-modernization": {
           "id": "backend-modernization",
           "label": "Backend and modernization",
@@ -1375,6 +1718,22 @@
         "paragraphs": [
           "I design and implement .NET systems where the same business process has to work across different customers, data models and generations of software.",
           "At iAdvantage I designed tenant-aware Oracle access and led a move to Azure during laboratory software validation. At Solid Earth I built tools that could discover and import different listing schemas."
+        ]
+      },
+      "about-senior-dotnet": {
+        "id": "about-senior-dotnet",
+        "label": "Commercial software",
+        "paragraphs": [
+          "I have over a decade of professional .NET experience. At Storable I built services that processed insurance coverage in the background. At iAdvantage I led a move to Azure while the team continued to develop and validate laboratory software.",
+          "My independent work on Agentica explores a familiar service reliability problem. If a provider drops the connection after it reports usage, what can the client safely retry?"
+        ]
+      },
+      "about-ai-systems": {
+        "id": "about-ai-systems",
+        "label": "Agent infrastructure",
+        "paragraphs": [
+          "I design Agentica, a .NET runtime for AI workflows. I decide what a tool may change, which memories a run may retrieve and what evidence the host needs before it can report success.",
+          "I supervise multi-agent development on Coppermine. One QA investigation showed why I ask for evidence from both sides of a network call. The server recorded a correct inventory swap while the player saw an empty slot."
         ]
       }
     }

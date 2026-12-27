@@ -3,6 +3,7 @@ import {
   LevelFormat, LineRuleType, Packer, PageNumber, Paragraph, TabStopType, TextRun,
 } from 'docx';
 import PDFDocument from 'pdfkit';
+import { workSamples } from '../src/data/resume/workSamples.js';
 import { contact } from '../src/data/resume/contact.js';
 
 const ink = '172F47';
@@ -10,7 +11,7 @@ const body = '23384A';
 const accent = '00695F';
 const muted = '455D70';
 const rule = 'A6C7C5';
-const links = [contact.portfolio, contact.github, contact.linkedin].map((url) => ({
+const contactLinks = [contact.portfolio, contact.github, contact.linkedin].map((url) => ({
   url, label: url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, ''),
 }));
 
@@ -40,7 +41,12 @@ function content(view) {
       bullets: bullets.length || !job.summary ? bullets : [job.summary],
     });
   }
-  return { headline: view.headline ?? '', summary: view.summary ?? [], focus, sections };
+  const samples = workSamples(view.profile);
+  const links = samples.length ? [
+    ...contactLinks.map(({ url }, i) => ({ url, label: ['Portfolio', 'GitHub', 'LinkedIn'][i] })),
+    ...samples,
+  ] : contactLinks;
+  return { links, headline: view.headline ?? '', summary: view.summary ?? [], focus, sections };
 }
 
 function escapeHtml(s) {
@@ -97,7 +103,7 @@ const css = `
 `;
 
 export function renderHtmlResume(view, { privatePreview = false } = {}) {
-  const { headline, summary, focus, sections } = content(view);
+  const { links, headline, summary, focus, sections } = content(view);
   const h = escapeHtml;
   const renderJob = (job) => `<article>
       <div class="row"><h3>${h(job.company)}</h3><span class="date">${h(job.date)}</span></div>
@@ -138,7 +144,7 @@ export function renderHtmlResume(view, { privatePreview = false } = {}) {
 }
 
 export function renderTextResume(view) {
-  const { headline, summary, focus, sections } = content(view);
+  const { links, headline, summary, focus, sections } = content(view);
   const lines = [contact.name, headline, contact.location, ...links.map(({ url }) => url)];
   for (const p of summary) lines.push('', p);
   if (focus) lines.push('', 'TECHNICAL SKILLS', focus);
@@ -163,7 +169,7 @@ const twips = (pt) => Math.round(pt * 20);
 const rightTab = [{ type: TabStopType.RIGHT, position: twips(usable) }];
 
 export async function renderDocxResume(view) {
-  const { headline, summary, focus, sections } = content(view);
+  const { links, headline, summary, focus, sections } = content(view);
   const run = (text, size = 10.5, color = body, bold = false) =>
     new TextRun({ text, font: 'Arial', size: size * 2, color, bold });
   const para = (children, line, before, options = {}) => new Paragraph({
@@ -223,7 +229,7 @@ export async function renderDocxResume(view) {
 }
 
 export async function renderPdfResume(view) {
-  const { headline, summary, focus, sections } = content(view);
+  const { links, headline, summary, focus, sections } = content(view);
   const doc = new PDFDocument({
     size: 'LETTER', bufferPages: true, margins: { left: margin, right: margin, top, bottom },
     info: { Title: `${contact.name} — ${headline}`, Author: contact.name },

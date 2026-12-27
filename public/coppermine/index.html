@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The disappearing stack | Coppermine engineering case study | Zeke Naulty</title>
+  <meta name="description" content="How a correct server result hid a visible inventory failure, and how a supervised team of coding agents tested the fix under delay.">
+  <link rel="canonical" href="https://zekenaulty.github.io/coppermine/">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #0d1626; color: #d1ddf1; font: 1.075rem/1.62 system-ui, sans-serif }
+    main, nav, footer { width: min(100% - 2.5rem, 46rem); margin: auto }
+    nav, footer { display: flex; gap: .6rem 1.5rem; flex-wrap: wrap; padding: 1.4rem 0; font-size: .94rem }
+    nav { border-bottom: 1px solid #36465e; justify-content: space-between }
+    footer { border-top: 1px solid #36465e; margin: 3rem auto }
+    a { color: #a8ccff; text-underline-offset: .2em }
+    a:hover, a:focus-visible { color: white }
+    h1, h2 { line-height: 1.12; color: #f3f7ff; letter-spacing: -.03em }
+    h1 { font-size: clamp(2.1rem, 6.3vw, 3.85rem); margin: .5rem 0 1.3rem; text-wrap: balance }
+    h2 { margin: 2.2rem 0 .7rem; font-size: 1.55rem }
+    p { margin: .75rem 0 }
+    .kicker { margin-top: 3rem; color: #a8ccff; font: bold .82rem/1.5 monospace; letter-spacing: .11em; text-transform: uppercase }
+    .lead { font-size: 1.22rem; color: #eff5ff }
+    figure { margin: 1.8rem 0; padding: 1rem 0; border-block: 1px solid #36465e }
+    table { width: 100%; border-collapse: collapse; font-size: clamp(.88rem, 3vw, 1.02rem) }
+    th, td { text-align: right; padding: .6rem .3rem; font-variant-numeric: tabular-nums }
+    th:first-child { text-align: left; width: 48% }
+    thead, figcaption { font-size: .875rem; color: #b3c6e2 }
+    tbody tr:nth-child(odd) { background: #192942 }
+    td { font-weight: 700; color: #fff }
+    figcaption { margin-top: .65rem }
+    @media print { body, h1, h2, td, a, figcaption, thead, .lead, .kicker { background: white; color: black } figure { break-inside: avoid } }
+  </style>
+</head>
+<body>
+<nav aria-label="Portfolio"><a href="/">Zeke Naulty / Portfolio</a><a href="https://github.com/zekenaulty/Coppermine/pull/644">Merged change #644</a></nav>
+<main>
+  <p class="kicker">Coppermine / Engineering case study</p>
+  <h1>The inventory balanced. The stack disappeared.</h1>
+  <p class="lead">A player clicked twice in quick succession to swap 64 cobblestone for 17 emeralds. The destination went blank. The cursor showed emeralds, then cobblestone, then emeralds again. By the time a test checked the final inventory, every item was where it belonged.</p>
+  <p>Coppermine is a Minecraft mod. Its Work Belt lets players move supplies into their inventory. In one recorded swap, the slot was still empty at 510 milliseconds and correct at 595. A screenshot taken at the end would have hidden the bug.</p>
+  <h2>Who made which decisions?</h2>
+  <p>I set priorities and approved the division of work across AI coding agents. We used a <a href="https://github.com/zekenaulty/Coppermine/issues/625">shared assignment log</a> to coordinate parallel investigations and control when changes could land. The <a href="https://github.com/zekenaulty/Coppermine/issues/625#issuecomment-8089175166">Work Belt assignment</a> called for a failing reproduction before a fix.</p>
+  <p>Conductor, a Codex agent, traced the packet sequence, coordinated a shared screen change with Claude, implemented the repair and reported the test results. My role was engineering direction and supervision. The measurements below come from the agents’ recorded runs.</p>
+  <h2>Predict the cursor. Keep stock on the server.</h2>
+  <p>The second click reached the client before the first reply. The client still thought the cursor was empty, so it picked up the emeralds instead of swapping them. Each server reply then redrew part of the operation.</p>
+  <p>Waiting for the first reply would delay the second click. The <a href="https://github.com/zekenaulty/Coppermine/pull/644/files">patch</a> lets both clicks go out immediately. It predicts the first pickup from a visible, confirmed supply so the second click sees a loaded cursor. The server alone checks permission and changes stock.</p>
+  <figure>
+    <table aria-label="Rapid swaps with 200 milliseconds of added round-trip delay">
+      <thead><tr><th scope="col">Observed in six trials</th><th scope="col">Original</th><th scope="col">Candidate</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Blank destination</th><td>5 of 6</td><td>0 of 6</td></tr>
+        <tr><th scope="row">Full cursor reversal</th><td>3 of 6</td><td>0 of 6</td></tr>
+      </tbody>
+    </table>
+    <figcaption>Rapid swaps with 200 ms of added round-trip delay. The same trial can show both symptoms. <a href="https://github.com/zekenaulty/Coppermine/blob/596885163e4d55dd4c9a19ccd214441125e72f23/docs/evidence/belt-swap-250/README.md">Inspect the frames, builds and test matrix</a>.</figcaption>
+  </figure>
+  <h2>What the second test caught</h2>
+  <p>Across both builds, two delay settings and two click timings, all 48 swaps passed the final inventory and reopen checks. An independent image review covered 57 anonymized images and matched the frame comparisons on all 12 rapid trials at added delay.</p>
+  <p>At 1,800 ms of added delay, turning away from a page and back exposed a second failure. The client could briefly show a pickup the server refused. The same page number could refer to a different visit. The agent revised the client to wait for the expected page revision to render before trusting that supply again.</p>
+  <p>On the revised build, all 24 repeat swaps reconciled after reopening. No sampled frame showed a blank or reversal. Those repeats used known builds, and gaps between samples reached 580 ms. A short glitch could still escape detection.</p>
+  <h2>What I would test next</h2>
+  <p>I would repeat the capture with a full inventory and another player changing supplies during the swap. This single-player test on a dedicated server supports a narrower conclusion about visible corrections. It cannot establish a general speedup or how responsive the belt feels. <a href="https://github.com/zekenaulty/Coppermine/issues/250">Follow the broader investigation in #250</a>.</p>
+  <h2>The same question in Agentica</h2>
+  <p>What would a final status hide? In my .NET research runtime, a provider can report usage before its stream fails. The <a href="https://github.com/zekenaulty/Agentica/blob/a86a96d59407dbbad7001d2ddc2afb3c9b21487f/Agentica.Clients.Tests/ProviderAttemptRetentionTests.cs">provider fixtures</a> check that the failed attempt retains that evidence. Other tests check <a href="https://github.com/zekenaulty/Agentica/blob/a86a96d59407dbbad7001d2ddc2afb3c9b21487f/Agentica.Tests/SemanticMemoryTests.cs">who may retrieve a source</a> and <a href="https://github.com/zekenaulty/Agentica/blob/a86a96d59407dbbad7001d2ddc2afb3c9b21487f/Agentica.Tests/ToolSecurityManifestTests.cs">whether a retry has fresh approval</a>.</p>
+</main>
+<footer><a href="/resume/senior-dotnet/">Senior Software Engineer / .NET</a><a href="/resume/ai-systems/">AI Systems Engineer / Agent Infrastructure</a></footer>
+</body>
+</html>

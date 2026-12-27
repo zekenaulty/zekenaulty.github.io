@@ -1,0 +1,56 @@
+{
+  "id": "senior-dotnet",
+  "label": "Commercial software",
+  "kind": "employer-facing",
+  "published": true,
+  "headline": "Senior Software Engineer / .NET",
+  "aboutKey": "about-senior-dotnet",
+  "bulletSelection": {
+    "ai-research": [
+      0,
+      4
+    ],
+    "storable": [
+      0,
+      1
+    ],
+    "iadvantage": [
+      0,
+      1,
+      2
+    ],
+    "prestage-farms": [
+      0,
+      1
+    ],
+    "rural-sourcing": [
+      0
+    ],
+    "solid-earth": [
+      0,
+      1
+    ],
+    "not-rocket-science": [
+      0
+    ],
+    "litton-avondale": [
+      0
+    ]
+  },
+  "skillsPrimary": [
+    "C#",
+    ".NET",
+    "ASP.NET Web API",
+    "Entity Framework",
+    "SQL Server",
+    "PostgreSQL"
+  ],
+  "skillsSecondary": [
+    "Oracle",
+    "PL/SQL",
+    "Hangfire",
+    "Azure DevOps",
+    "WinForms",
+    "Integration testing"
+  ]
+}

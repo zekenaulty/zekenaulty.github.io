@@ -4,8 +4,10 @@ import backend from './backend-modernization.json' with { type: 'json' };
 import desktop from './desktop-winforms.json' with { type: 'json' };
 import fullstack from './fullstack-dotnet.json' with { type: 'json' };
 import architecture from './solution-architect.json' with { type: 'json' };
+import senior from './senior-dotnet.json' with { type: 'json' };
+import systems from './ai-systems.json' with { type: 'json' };
 
-const visible = [codeMonkey, backend, desktop, fullstack, architecture];
+const visible = [codeMonkey, senior, systems, backend, desktop, fullstack, architecture];
 const byId = Object.fromEntries(visible.map(profile => [profile.id, profile]));
 if (visible.some(profile => profile.published !== true || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(profile.id))
     || Object.keys(byId).length !== visible.length) {

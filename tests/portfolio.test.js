@@ -5,10 +5,10 @@ import { buildProfileView } from '../src/data/resume/viewBuilder.js';
 import { contact } from '../src/data/resume/contact.js';
 import { renderTextResume, renderHtmlResume } from '../scripts/resumeTemplates.js';
 
-test('Code Monkey remains the default and all five profiles share the career record', () => {
+test('Code Monkey remains the default and all seven profiles share the career record', () => {
   assert.equal(getProfileView().profileSlug, 'code-monkey');
   assert.match(getProfileView().headline, /Code Monkey/);
-  assert.equal(resumeData.profiles.visible.length, 5);
+  assert.equal(resumeData.profiles.visible.length, 7);
   const roles = resumeData.experience;
   assert.equal(roles.length, 14);
   assert.deepEqual(roles.map(job => job.dates.start), roles.map(job => job.dates.start).sort().reverse());
@@ -56,5 +56,19 @@ test('a bad profile, reference or date stops the build', () => {
     const copy = structuredClone(resumeData);
     copy.experience[0].dates = dates;
     assert.throws(() => buildProfileView(copy), /calendar|date range/);
+  }
+});
+
+test('commercial and AI profiles lead with different evidence and link both work samples', () => {
+  const commercial = getProfileView('senior-dotnet');
+  const systems = getProfileView('ai-systems');
+  assert.match(commercial.summary[0], /Storable.*iAdvantage/);
+  assert.match(systems.summary[0], /Agentica/);
+  assert.match(systems.experience[0].bullets.join(' '), /authorization.*memory.*distributed QA.*AI agents/);
+  for (const view of [commercial, systems]) {
+    for (const url of [contact.github + '/Agentica', contact.portfolio + 'coppermine/']) {
+      assert.ok(renderHtmlResume(view).includes('href="' + url + '"'));
+      assert.ok(renderTextResume(view).includes(url));
+    }
   }
 });

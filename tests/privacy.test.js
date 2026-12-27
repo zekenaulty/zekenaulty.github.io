@@ -23,7 +23,10 @@ test('both public registries exclude unpublished paths, even when marked publish
         `import { ProfileRegistry } from './profiles/profileData.${target}.js'; console.log(JSON.stringify(ProfileRegistry));`], { cwd: root }).toString();
       const registry = JSON.parse(output);
       assert.equal(registry.defaultProfileId, 'code-monkey');
-      assert.equal(registry.all.length, 5);
+      assert.deepEqual(registry.all.map(p => p.id), [
+        'code-monkey', 'senior-dotnet', 'ai-systems', 'backend-modernization',
+        'desktop-winforms', 'fullstack-dotnet', 'solution-architect',
+      ]);
       assert.equal(registry.byId['private-draft'], undefined);
     }
   } finally {

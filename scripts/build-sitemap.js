@@ -33,6 +33,7 @@ const orderedProfiles = [
 
 const urls = [
   SITE_URL,
+  toAbsoluteUrl('/coppermine/'),
   ...orderedProfiles.map((profile) => toAbsoluteUrl(`/resume/${profile.id}/`)),
 ];
 

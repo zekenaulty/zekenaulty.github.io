@@ -46,5 +46,21 @@
       "I design and implement .NET systems where the same business process has to work across different customers, data models and generations of software.",
       "At iAdvantage I designed tenant-aware Oracle access and led a move to Azure during laboratory software validation. At Solid Earth I built tools that could discover and import different listing schemas."
     ]
+  },
+  "about-senior-dotnet": {
+    "id": "about-senior-dotnet",
+    "label": "Commercial software",
+    "paragraphs": [
+      "I have over a decade of professional .NET experience. At Storable I built services that processed insurance coverage in the background. At iAdvantage I led a move to Azure while the team continued to develop and validate laboratory software.",
+      "My independent work on Agentica explores a familiar service reliability problem. If a provider drops the connection after it reports usage, what can the client safely retry?"
+    ]
+  },
+  "about-ai-systems": {
+    "id": "about-ai-systems",
+    "label": "Agent infrastructure",
+    "paragraphs": [
+      "I design Agentica, a .NET runtime for AI workflows. I decide what a tool may change, which memories a run may retrieve and what evidence the host needs before it can report success.",
+      "I supervise multi-agent development on Coppermine. One QA investigation showed why I ask for evidence from both sides of a network call. The server recorded a correct inventory swap while the player saw an empty slot."
+    ]
   }
 }
