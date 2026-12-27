@@ -1,13 +1,13 @@
-import { Box, Card, CardContent, Chip, Stack, Typography } from '@mui/material';
+import { Box, Card, CardContent, Chip, Link, Stack, Typography } from '@mui/material';
 
-function ExperienceSection({ profileLabel, experiences, formatDateRange }) {
+function ExperienceSection({ experiences }) {
   return (
     <Box component="section">
       <Typography variant="overline" color="primary.light">
         Experience
       </Typography>
       <Typography variant="h5" gutterBottom>
-        Roles aligned to {profileLabel}
+        Work history
       </Typography>
       <Stack spacing={2.5}>
         {experiences.map((item) => (
@@ -27,16 +27,16 @@ function ExperienceSection({ profileLabel, experiences, formatDateRange }) {
                 spacing={1}
               >
                 <Box>
-                  <Typography variant="subtitle1" color="primary.main">
+                  <Typography variant="subtitle1" component="h3" color="primary.light">
                     {item.title}
                   </Typography>
                   <Typography variant="body2" color="text.secondary" sx={{ mb: 0.5 }}>
-                    {item.company} - {item.location}
+                    {item.company}{item.location && ' - ' + item.location}
                     {item.remote ? ' - Remote' : ''}
                   </Typography>
                 </Box>
-                <Typography variant="caption" color="text.disabled">
-                  {formatDateRange(item.dates)}
+                <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: 'nowrap' }}>
+                  {item.dateRangeText}
                 </Typography>
               </Stack>
               {item.summary ? (
@@ -51,6 +51,16 @@ function ExperienceSection({ profileLabel, experiences, formatDateRange }) {
                   </Typography>
                 ))}
               </Stack>
+              {item.independent && (
+                <Stack direction="row" flexWrap="wrap" useFlexGap spacing={2} sx={{ my: 1.5 }}>
+                  <Link href="https://github.com/zekenaulty/Agentica/blob/a86a96d59407dbbad7001d2ddc2afb3c9b21487f/Agentica.Clients.Tests/ProviderAttemptRetentionTests.cs#L73">
+                    Agentica failure tests
+                  </Link>
+                  <Link href="https://github.com/zekenaulty/cognition/blob/86aa29453f879a529a8bb9dada43559f6c09ace2/src/Cognition.Jobs/ToolExecutionHandler.cs#L68">
+                    Cognition job handler
+                  </Link>
+                </Stack>
+              )}
               {item.skillsUsed?.length ? (
                 <Stack
                   direction="row"

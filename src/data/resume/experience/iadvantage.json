@@ -1,42 +1,32 @@
 {
-    "id": "iadvantage",
-    "title": "Lead Developer / Azure DevOps",
-    "company": "iAdvantage Software, Inc.",
-    "location": "Cary, NC",
-    "dates": {
-      "start": "2017-03-01",
-      "end": "2021-01-31"
-    },
-    "summary": "Led GLP-compliant lab platform across WebForms/MVC/WebAPI, WinForms, and Xamarin with Oracle-backed services, configurable reporting, and Azure DevOps delivery.",
-    "skillsUsed": [
-      "C#",
-      "ASP.NET WebForms",
-      "ASP.NET MVC",
-      "ASP.NET WebAPI",
-      "REST",
-      "OData",
-      "SOAP",
-      "Oracle",
-      "PL/SQL",
-      "Entity Framework",
-      "nHibernate",
-      "AngularJS",
-      "Bootstrap",
-      "CSS",
-      "WinForms",
-      "Xamarin Forms",
-      "Azure DevOps",
-      "GLP compliance",
-      "Reporting"
-    ],
-    "description": [
-      "Led delivery of GLP-compliant lab software with dynamic user-defined data models and custom reporting that preserved traceability and audit trails.",
-      "Designed and built ASP.NET WebForms/MVC/WebAPI services with RESTful OData and SOAP endpoints backed by Oracle using nHibernate, Entity Framework, and PL/SQL.",
-      "Implemented configurable reporting pipelines so customers could extend data models and generate compliant reports without vendor changes.",
-      "Built responsive web interfaces with CSS3, Flexbox, Bootstrap, and AngularJS for desktop and tablet users.",
-      "Maintained WinForms clients and Xamarin Forms mobile apps that worked offline and synchronized when connectivity returned.",
-      "Guided release engineering and Azure DevOps practices for builds, deployments, and database migrations across environments.",
-      "Mentored developers through code reviews and pairing to raise quality on a mixed WebForms/MVC/WebAPI stack.",
-      "Worked directly with customers and QA on GLP expectations, ensuring versioning, audit logging, and data lineage were respected in every feature."
-    ]
-  }
+  "id": "iadvantage",
+  "title": "Lead Developer",
+  "company": "iAdvantage Software, Inc.",
+  "location": "Cary, NC",
+  "dates": {
+    "start": "2017-03-01",
+    "end": "2021-01-31"
+  },
+  "summary": "Led development of laboratory software that let scientists define worksheets and reports while retaining an audit trail.",
+  "skillsUsed": [
+    "C#",
+    "Oracle",
+    "PL/SQL",
+    "Entity Framework",
+    "NHibernate",
+    "ASP.NET MVC",
+    "Web API",
+    "AngularJS",
+    "Azure DevOps",
+    "WinForms",
+    "Xamarin.Forms"
+  ],
+  "description": [
+    "Designed an Entity Framework layer that selected the correct Oracle schema at sign-in across approximately 27 tenant schemas.",
+    "Migrated scientific studies between Oracle environments. Mapped worksheet metadata, generated schema changes and remapped references when primary keys changed.",
+    "Led the move from on-premises hosting to Azure while development and Good Laboratory Practices (GLP) validation continued. Managed builds and releases in Azure DevOps.",
+    "Built ASP.NET MVC and Web API services for user-defined data models and reporting using Oracle, PL/SQL, NHibernate and Entity Framework.",
+    "Maintained WinForms and Xamarin.Forms clients that let field staff work offline and synchronize data when connectivity returned.",
+    "Built responsive AngularJS interfaces for laboratory workflows backed by ASP.NET, OData and SOAP services."
+  ]
+}

@@ -1,36 +1,46 @@
+import { validateProfileReferences } from './profileValidation.js';
+
 const monthYearFormatter = new Intl.DateTimeFormat('en-US', {
   month: 'short',
   year: 'numeric',
+  timeZone: 'UTC',
 });
 
-function formatDate(isoString) {
-  if (!isoString) return '';
-
-  const parsed = new Date(isoString);
-  if (Number.isNaN(parsed.getTime())) {
-    return typeof isoString === 'string' ? isoString : '';
+function formatDate(value) {
+  if (typeof value === 'string' && /^\d{4}$/.test(value)) return value;
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}(-\d{2})?$/.test(value)) {
+    throw new Error('Expected a calendar year, month or date.');
   }
-
-  return monthYearFormatter.format(parsed);
+  const iso = value.length === 7 ? value + '-01' : value;
+  const date = new Date(iso);
+  if (!Number.isFinite(date.valueOf()) || date.toISOString().slice(0, 10) !== iso) {
+    throw new Error('Invalid calendar date: ' + value);
+  }
+  return monthYearFormatter.format(date);
 }
 
 function mergeExperience(base, override) {
   if (!override) return base;
 
+  // Tailoring changes narrative only; employment facts always come from canonical data.
   return {
     ...base,
-    ...override,
     description: override.description ?? base.description,
     summary: override.summary ?? base.summary,
     skillsUsed: override.skillsUsed ?? base.skillsUsed,
-    dates: override.dates ?? base.dates,
   };
 }
 
 function normalizeExperience(entry) {
-  const start = formatDate(entry?.dates?.start);
-  const end = formatDate(entry?.dates?.end);
-  const dateRangeText = [start, end || 'Present'].filter(Boolean).join(' - ');
+  const dates = entry.dates;
+  if (!dates?.start || (dates.current !== undefined && typeof dates.current !== 'boolean') ||
+      Boolean(dates.end) === (dates.current === true) ||
+      (dates.end && dates.end < dates.start)) {
+    throw new Error('Expected an ordered date range or an explicitly current role: ' + entry.id);
+  }
+  const start = formatDate(dates.start);
+  const end = dates.current ? 'Present' : formatDate(dates.end);
+  const dateRangeText = [start, end].join(' - ');
 
   return {
     ...entry,
@@ -61,22 +71,31 @@ function buildSkillsBuckets(skillsCatalog, profile) {
 }
 
 export function buildProfileView(resumeData, profileSlug) {
-  const profile =
-    resumeData.profiles.byId[profileSlug] ?? resumeData.profiles.byId[resumeData.profiles.defaultProfileId];
+  const id = profileSlug ?? resumeData.profiles.defaultProfileId;
+  if (!Object.hasOwn(resumeData.profiles.byId, id)) throw new Error('Unknown resume profile: ' + id);
+  const profile = resumeData.profiles.byId[id];
 
-  const experiences = (profile.experienceOrder ?? resumeData.experience.map((item) => item.id))
-    .map((id) => {
-      const base = resumeData.experienceById[id];
-      if (!base) return null;
+  const errors = validateProfileReferences(profile, resumeData);
+  if (errors.length) {
+    throw new Error(`Invalid profile "${profile?.id ?? profileSlug}": ${errors.join(' ')}`);
+  }
 
-      const merged = mergeExperience(base, profile.experienceOverrides?.[id]);
-      return normalizeExperience(merged);
-    })
-    .filter(Boolean);
+  // An overlay can choose roles, but cannot move an older employer ahead of a newer one.
+  const include = profile.experienceOrder && new Set(profile.experienceOrder);
+  const experiences = resumeData.experience
+    .filter((role) => !include || include.has(role.id))
+    .map((role) => {
+      const selected = profile.bulletSelection?.[role.id];
+      const override = selected
+        ? { description: selected.map(index => role.description[index]) }
+        : profile.experienceOverrides?.[role.id];
+      return normalizeExperience(mergeExperience(role, override));
+    });
 
-  const about =
-    (profile.aboutKey && resumeData.aboutVariants[profile.aboutKey]) ||
-    resumeData.aboutVariants.master;
+  const about = profile.summary
+    ? { id: `about-${profile.id}`, label: profile.label, paragraphs: profile.summary }
+    : (profile.aboutKey && resumeData.aboutVariants[profile.aboutKey]) ||
+      resumeData.aboutVariants.master;
 
   const skillsInfo = buildSkillsBuckets(resumeData.skills, profile);
 

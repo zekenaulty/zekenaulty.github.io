@@ -1,0 +1,18 @@
+{
+  "id": "evodev-2011",
+  "company": "EvoDev",
+  "title": "Independent Contractor",
+  "dates": {
+    "start": "2011-01",
+    "end": "2013-07"
+  },
+  "location": "",
+  "summary": "Independent contract development.",
+  "skillsUsed": [
+    "Desktop development",
+    "Web development"
+  ],
+  "description": [
+    "Researched and developed desktop and web applications."
+  ]
+}

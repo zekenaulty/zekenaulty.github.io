@@ -1,29 +1,23 @@
 {
-    "id": "rural-sourcing",
-    "title": "Senior Software Developer",
-    "company": "Rural Sourcing, Inc.",
-    "location": "Augusta, Georgia Area",
-    "dates": {
-      "start": "2013-08-01",
-      "end": "2016-02-29"
-    },
-    "summary": "Consulting across Microsoft-stack projects, mentoring teams while delivering WinForms, ASP.NET, and SQL Server work for multiple clients.",
-    "skillsUsed": [
-      "C#",
-      "ASP.NET",
-      "WinForms",
-      "SQL Server",
-      "Project management",
-      "Mentoring",
-      "Code review",
-      "Estimation"
-    ],
-    "description": [
-      "Delivered Microsoft-stack projects for multiple clients, moving between WinForms, ASP.NET, and SQL Server work as engagements required.",
-      "Mentored junior and mid-level developers on coding standards, testing habits, and practical estimation.",
-      "Planned and tracked sprints, risks, and milestones while keeping stakeholders aligned across simultaneous projects.",
-      "Conducted code reviews and production readiness checks to keep releases predictable for consulting clients.",
-      "Interviewed and recruited engineers, helping shape hiring rubrics and onboarding practices.",
-      "Acted as a hands-on contributor when teams needed extra capacity on backend or desktop features."
-    ]
-  }
+  "id": "rural-sourcing",
+  "title": "Senior Software Developer",
+  "company": "Rural Sourcing, Inc.",
+  "location": "Augusta, GA",
+  "dates": {
+    "start": "2013-08-01",
+    "end": "2016-02-29"
+  },
+  "summary": "Delivered desktop, web and database work for consulting clients and mentored engineers.",
+  "skillsUsed": [
+    "C#",
+    "WinForms",
+    "ASP.NET",
+    "SQL Server",
+    "Mentoring",
+    "Code review"
+  ],
+  "description": [
+    "Delivered C#, ASP.NET, WinForms and SQL Server applications for multiple clients. Estimated work and coordinated project milestones.",
+    "Mentored developers, reviewed code and interviewed engineering candidates."
+  ]
+}

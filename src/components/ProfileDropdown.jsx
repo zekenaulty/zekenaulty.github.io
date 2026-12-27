@@ -7,9 +7,10 @@ function ProfileDropdown({ profiles, value, onChange }) {
         value={value}
         onChange={(event) => onChange?.(event.target.value)}
         displayEmpty
-        aria-label="Select profile"
+        SelectDisplayProps={{ 'aria-label': 'Select profile' }}
         sx={{
           borderRadius: 1.5,
+          '& .MuiSelect-select.MuiInputBase-input': { whiteSpace: 'normal', height: 'auto' },
           backgroundColor: 'rgba(20,24,40,0.65)',
           borderColor: 'transparent',
           '& .MuiSelect-select': {

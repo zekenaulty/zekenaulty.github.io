@@ -1,29 +1,26 @@
 {
-    "id": "solid-earth",
-    "title": "Application Developer/Architect",
-    "company": "Solid Earth Inc.",
-    "location": "Huntsville, AL",
-    "dates": {
-      "start": "2007-01-01",
-      "end": "2011-01-31"
-    },
-    "summary": "Built and tuned RETS client/server and configurable ASP.NET MLS sites on Oracle/C#, delivering high-speed compliance and analytics for real estate boards.",
-    "skillsUsed": [
-      "C#",
-      "ASP.NET",
-      "Oracle",
-      "RETS",
-      "XML configuration",
-      "Performance tuning",
-      "Analytics",
-      "Reporting"
-    ],
-    "description": [
-      "Developed and maintained RETS client and server software on Oracle and C#, praised as one of the fastest servers in the continental US and first to achieve compliance multiple times.",
-      "Tuned RETS performance, protocol compliance, and data handling to keep broker and MLS integrations reliable.",
-      "Built configurable ASP.NET MLS frontends where branding and business rules were driven by XML so each board could ship its own experience without code changes.",
-      "Created a market analytics and statistics module surfacing deep MLS metrics for brokers and administrators.",
-      "Coordinated deployments and maintenance windows with MLS stakeholders to keep uptime and data freshness high.",
-      "Provided ongoing support and troubleshooting for MLS customers while evolving the platform’s architecture."
-    ]
-  }
+  "id": "solid-earth",
+  "title": "Application Developer/Architect",
+  "company": "Solid Earth Inc.",
+  "location": "Huntsville, AL",
+  "dates": {
+    "start": "2007-01-01",
+    "end": "2011-01-31"
+  },
+  "summary": "Worked on software used by multiple listing services, from search and analytics to data exchange.",
+  "skillsUsed": [
+    "C#",
+    "ASP.NET",
+    "Oracle",
+    "RETS",
+    "XML",
+    "ETL",
+    "WinForms"
+  ],
+  "description": [
+    "Built a C# RETS client and server. The client read listing metadata, generated Oracle staging tables and mapped data into production using up to 12 concurrent tasks.",
+    "Used XML configuration to customize ASP.NET sites for individual multiple listing services without recompiling.",
+    "Worked with QA to trace recurring defects across 27 customized installations and address their shared causes.",
+    "Developed search, market statistics and reporting features with C#, ASP.NET and Oracle."
+  ]
+}

@@ -3,7 +3,7 @@ import { Box, Button, Collapse, Stack, Typography } from '@mui/material';
 
 function SummarySection({ headline, profileLabel, paragraphs = [] }) {
   const [showFullSummary, setShowFullSummary] = useState(false);
-  const previewParagraphs = showFullSummary ? paragraphs : paragraphs.slice(0, 2);
+  const previewParagraphs = paragraphs.slice(0, 2);
   const hasOverflow = paragraphs.length > previewParagraphs.length;
 
   return (
@@ -35,6 +35,7 @@ function SummarySection({ headline, profileLabel, paragraphs = [] }) {
               variant="text"
               size="small"
               color="secondary"
+              aria-expanded={showFullSummary}
               onClick={() => setShowFullSummary((prev) => !prev)}
             >
               {showFullSummary ? 'Show less' : 'Read more'}

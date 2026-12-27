@@ -32,7 +32,7 @@ function ResumeDownloadLinks({ profileId, profileLabel }) {
           <Button
             component="a"
             href={pdfUrl}
-            download="zeke-naulty-resume.pdf"
+            download={`zeke-naulty-${slug}.pdf`}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -41,7 +41,7 @@ function ResumeDownloadLinks({ profileId, profileLabel }) {
           <Button
             component="a"
             href={docxUrl}
-            download="zeke-naulty-resume.docx"
+            download={`zeke-naulty-${slug}.docx`}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -50,7 +50,7 @@ function ResumeDownloadLinks({ profileId, profileLabel }) {
           <Button
             component="a"
             href={txtUrl}
-            download="zeke-naulty-resume.txt"
+            download={`zeke-naulty-${slug}.txt`}
             target="_blank"
             rel="noopener noreferrer"
           >

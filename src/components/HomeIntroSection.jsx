@@ -1,70 +1,56 @@
 import { useEffect, useRef } from 'react';
-import { Box } from '@mui/material';
+import { Box, Button, Link, Stack, Typography } from '@mui/material';
 import anime from 'animejs';
+import { contact } from '../data/resume/contact.js';
 
-function animateSpinIn(el, text, fontSize = '2.3em', delayFactor = 25, duration = 550, sub = false) {
-  if (!el) return;
-  el.innerHTML = '';
-  text.split('').forEach((char) => {
-    const span = document.createElement('span');
-    span.style.display = 'inline-block';
-    span.style.opacity = '0';
-    span.style.transform = 'scale(0) rotate(0deg)';
-    span.style.fontFamily = '"Fira Code", "Consolas", "monospace"';
-    span.style.fontSize = sub ? '0.8em' : fontSize;
-    span.textContent = char === ' ' ? '\u00A0' : char;
-    el.appendChild(span);
-  });
-
-  const spans = el.querySelectorAll('span');
-  anime.timeline({ loop: false }).add({
-    targets: spans,
-    opacity: [-1, 1],
-    scale: [-1, 1],
-    rotate: [-360 * 4, 0],
-    duration,
-    easing: 'easeOutExpo',
-    delay: (_el, i) => delayFactor * i,
-  });
-}
-
-function HomeIntroSection() {
-  const titleRef = useRef(null);
-  const subtitleRef = useRef(null);
+export default function HomeIntroSection({ headline }) {
+  const title = useRef(null);
 
   useEffect(() => {
-    animateSpinIn(titleRef.current, 'Zeke Naulty', '2.8em', 25, 650, false);
-    animateSpinIn(subtitleRef.current, 'Developer, Designer, Artist, Programmer', '1em', 20, 700, true);
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const letters = title.current.querySelectorAll('span');
+    const animation = anime({
+      targets: letters, opacity: [0, 1], rotate: [-360, 0], scale: [0.5, 1],
+      delay: anime.stagger(25), duration: 620, easing: 'easeOutExpo',
+    });
+    return () => animation.pause();
   }, []);
 
   return (
-    <Box
-      component="section"
-      sx={{
-        position: 'relative',
-        minHeight: '100vh',
-        width: '100%',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        textAlign: 'center',
-        zIndex: 1,
-        pointerEvents: 'none',
-      }}
-    >
-      <Box
-        sx={{
-          position: 'relative',
-          zIndex: 2,
-          p: 2,
-          pointerEvents: 'auto',
-        }}
-      >
-        <Box ref={titleRef} sx={{ lineHeight: 1.2, color: '#e6f0ff' }} />
-        <Box ref={subtitleRef} sx={{ mt: 1, color: '#a8b3cc' }} />
-      </Box>
+    <Box component="section" aria-label="Introduction" sx={{
+      position: 'relative', zIndex: 1, textAlign: 'center', px: 2, py: { xs: 7, sm: 11 },
+      display: 'grid', placeItems: 'center', minHeight: { xs: '64svh', sm: '66vh' },
+    }}>
+      <Stack spacing={2.2} alignItems="center" sx={{ maxWidth: 780 }}>
+        <Typography variant="overline" sx={{ letterSpacing: '0.16em', color: '#b1c9f7' }}>
+          {contact.location} &nbsp; / &nbsp; Remote
+        </Typography>
+        <Box component="h1" aria-label={contact.name} ref={title} sx={{
+          m: 0, font: 'bold clamp(2.25rem, 8vw, 4.8rem)/1.1 Consolas, monospace',
+          color: '#f4f7ff', letterSpacing: '-.055em',
+        }}>
+          {Array.from(contact.name, (char, i) => (
+            <span key={i} aria-hidden="true" style={{ display: 'inline-block' }}>
+              {char === ' ' ? '\u00a0' : char}
+            </span>
+          ))}
+        </Box>
+        <Typography sx={{ fontSize: { xs: '1.1rem', sm: '1.42rem' }, lineHeight: 1.4, color: '#d4e3ff' }}>
+          {headline}
+        </Typography>
+        <Stack direction="row" spacing={1.5} useFlexGap flexWrap="wrap" justifyContent="center" sx={{ pt: 1.5 }}>
+          <Button href="#resume" size="large" variant="contained" sx={{ textTransform: 'none', fontWeight: 700, color: '#091329', px: 3, bgcolor: '#a7c5ff' }}>
+            View résumé
+          </Button>
+          <Button href="/resume/backend-modernization/" variant="outlined" sx={{ textTransform: 'none', color: '#d3e4ff' }}>
+            Backend résumé
+          </Button>
+        </Stack>
+        <Stack direction="row" spacing={3} sx={{ pt: 0.75 }}>
+          <Link href={contact.github} underline="hover" color="primary.light">GitHub</Link>
+          <Link href={contact.linkedin} underline="hover" color="primary.light">LinkedIn</Link>
+        </Stack>
+      </Stack>
     </Box>
   );
 }
-
-export default HomeIntroSection;

@@ -1,24 +1,18 @@
 {
-    "id": "computer-specialist",
-    "title": "Technician/Programmer",
-    "company": "Computer Specialist",
-    "location": "Bay St. Louis, MS",
-    "dates": {
-      "start": "1999-03-01",
-      "end": "2000-03-31"
-    },
-    "summary": "Hands-on technician work repairing PCs, troubleshooting Windows, and building small custom apps for local businesses.",
-    "skillsUsed": [
-      "Windows support",
-      "PC hardware",
-      "Troubleshooting",
-      "Custom applications",
-      "Customer service"
-    ],
-    "description": [
-      "Troubleshot and resolved software issues for local customers on Windows 3.1 through Windows 2000.",
-      "Repaired and built IBM-compatible PCs, installing and configuring operating systems and peripherals.",
-      "Created small custom applications for small businesses to automate routine tasks.",
-      "Handled on-site support, translating user needs into practical fixes and documenting steps for non-technical staff."
-    ]
-  }
+  "id": "computer-specialist",
+  "title": "Technician/Programmer",
+  "company": "Computer Specialist",
+  "location": "Bay St. Louis, MS",
+  "dates": {
+    "start": "1999-03-01",
+    "end": "2000-03-31"
+  },
+  "summary": "Provided PC support and software development for local customers.",
+  "skillsUsed": [
+    "Windows",
+    "Hardware support"
+  ],
+  "description": [
+    "Repaired PCs and developed small business applications."
+  ]
+}

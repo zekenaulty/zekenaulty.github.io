@@ -1,25 +1,21 @@
 {
-    "id": "litton-avondale",
-    "title": "Engineering Application Developer",
-    "company": "Litton Avondale Inc.",
-    "location": "New Orleans, LA",
-    "dates": {
-      "start": "1999-03-01",
-      "end": "2000-12-31"
-    },
-    "summary": "Early career building 3D-to-2D transformation tooling for shipbuilding drawings, deployments, logging, and a scripting IDE for engineers.",
-    "skillsUsed": [
-      "3D to 2D transformations",
-      "Scripting IDE",
-      "Error logging",
-      "Deployment",
-      "Engineering tooling"
-    ],
-    "description": [
-      "Wrote 3D-to-2D code transformations for shipbuilding engineering drawings on the LPD-17 project.",
-      "Managed deployment of networked applications used by engineering teams.",
-      "Developed error reporting/logging databases and front-ends to monitor transformation runs.",
-      "Built an IDE to script and automate the transforms so engineers could iterate without rewriting code.",
-      "Collaborated with engineers to translate CAD/geometry requirements into reliable transformation routines."
-    ]
-  }
+  "id": "litton-avondale",
+  "title": "Engineering Application Developer",
+  "company": "Litton Avondale Inc.",
+  "location": "New Orleans, LA",
+  "dates": {
+    "start": "1999-03-01",
+    "end": "2000-12-31"
+  },
+  "summary": "Supported shipbuilding engineers on the LPD-17 project.",
+  "skillsUsed": [
+    "Scripting",
+    "Geometry",
+    "Deployment",
+    "Error logging"
+  ],
+  "description": [
+    "Built a scripting environment for converting 3D shipbuilding geometry into 2D drawings.",
+    "Deployed engineering tools and built a logging database to help investigate transformation errors."
+  ]
+}

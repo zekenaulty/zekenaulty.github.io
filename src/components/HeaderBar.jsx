@@ -12,7 +12,7 @@ function HeaderBar({ name, matrixEnabled, onToggleMatrix, rightActions, matrixHe
         <Typography variant="overline" color="primary.light" sx={{ letterSpacing: 1 }}>
           Resume Profiles
         </Typography>
-        <Typography variant="h3" component="h1">
+        <Typography variant="h4" component="h2">
           {name}
         </Typography>
       </Box>
@@ -20,7 +20,7 @@ function HeaderBar({ name, matrixEnabled, onToggleMatrix, rightActions, matrixHe
         direction="row"
         spacing={1.5}
         alignItems="center"
-        flexWrap="wrap"
+        useFlexGap flexWrap="wrap"
         rowGap={0.5}
       >
         <FormControlLabel

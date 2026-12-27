@@ -8,7 +8,6 @@ import {
   renderPdfResume,
   renderTextResume,
 } from './resumeTemplates.js';
-import { buildResumeChatData } from './build-resume-chat-data.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -18,8 +17,6 @@ const PUBLIC_PROFILE_SLUGS = (resumeData.profiles.visible ?? [])
   .map((profile) => profile.id);
 
 async function main() {
-  buildResumeChatData();
-
   const distRoot = path.resolve(__dirname, '..', 'dist');
 
   if (!fs.existsSync(distRoot)) {

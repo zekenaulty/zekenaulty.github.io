@@ -3,11 +3,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
+import { contact } from './src/data/resume/contact.js';
 import { getProfileView, resumeData } from './src/data/resume/resumeData.node.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const resumeExportsRoot = path.resolve(__dirname, 'dist', 'resume');
-const siteUrl = 'https://zekenaulty.github.io/';
+const siteUrl = contact.portfolio;
 
 const contentTypeByExt = {
   '.html': 'text/html; charset=utf-8',
@@ -53,7 +54,8 @@ const buildStructuredData = (view) => {
         '@id': `${siteUrl}#zeke-naulty`,
         name: 'Zeke Naulty',
         url: siteUrl,
-        jobTitle: view.profileLabel,
+        jobTitle: 'Senior .NET Engineer',
+        sameAs: [contact.github, contact.linkedin],
         description: buildMetaDescription(view),
         knowsAbout: skills,
       },
@@ -97,7 +99,7 @@ const buildStaticHomepageFallback = () => {
       const bullets = (job.bullets ?? job.description ?? [])
         .map((bullet) => `<li>${escapeHtml(bullet)}</li>`)
         .join('\n');
-      const meta = [job.dateRangeText, job.location].filter(Boolean).join(' | ');
+      const meta = [job.dateRangeText, job.location, job.remote && 'Remote'].filter(Boolean).join(' | ');
       const skills = (job.skillsUsed ?? []).join(', ');
 
       return `
@@ -107,8 +109,7 @@ const buildStaticHomepageFallback = () => {
           ${job.summary ? `<p>${escapeHtml(job.summary)}</p>` : ''}
           ${bullets ? `<ul>${bullets}</ul>` : ''}
           ${skills ? `<p class="static-meta">Technologies: ${escapeHtml(skills)}</p>` : ''}
-        </article>
-      `;
+        </article>`;
     })
     .join('\n');
 
@@ -125,12 +126,16 @@ const buildStaticHomepageFallback = () => {
         <p class="static-eyebrow">Resume profile</p>
         <h1>Zeke Naulty</h1>
         <h2>${escapeHtml(view.headline)}</h2>
-        <p class="static-meta">${escapeHtml(view.profileLabel)}</p>
+        <p class="static-meta">${escapeHtml(contact.location)} / Remote</p>
+        <nav><a href="#profiles">View résumé</a> &nbsp;
+          <a href="${escapeHtml(contact.github)}">GitHub</a> &nbsp;
+          <a href="${escapeHtml(contact.linkedin)}">LinkedIn</a>
+        </nav>
         ${aboutHtml}
       </section>
 
       <section>
-        <h2>Resume Profiles</h2>
+        <h2 id="profiles">Résumé profiles</h2>
         <ul>${profileLinks}</ul>
       </section>
 
@@ -224,33 +229,13 @@ function serveResumeExports() {
     apply: 'serve',
     configureServer(server) {
       server.middlewares.use('/resume', (req, res, next) => {
-        const requestPath = decodeURIComponent((req.url || '').split('?')[0] ?? '/');
-        const relativePath = requestPath.startsWith('/') ? requestPath.slice(1) : requestPath;
-        const candidate = path.resolve(resumeExportsRoot, relativePath || '.');
+        const relativePath = (req.url || '').split('?')[0].replace(/^\//, '');
+        const match = /^([a-z0-9-]+)(?:\/(index\.html|resume\.(?:txt|docx|pdf))?)?$/.exec(relativePath);
+        if (!match || !Object.hasOwn(resumeData.profiles.byId, match[1])) return next();
+        const candidate = path.join(resumeExportsRoot, match[1], match[2] || 'index.html');
 
-        if (!candidate.startsWith(resumeExportsRoot)) {
-          return next();
-        }
-
-        let filePath = candidate;
-        let stat = null;
-        try {
-          stat = fs.statSync(filePath);
-        } catch {
-          stat = null;
-        }
-
-        if (stat?.isDirectory()) {
-          const indexPath = path.join(filePath, 'index.html');
-          if (fs.existsSync(indexPath)) {
-            filePath = indexPath;
-          } else {
-            return next();
-          }
-        } else if (!stat?.isFile()) {
-          return next();
-        }
-
+        if (!fs.statSync(candidate, { throwIfNoEntry: false })?.isFile()) return next();
+        const filePath = candidate;
         const ext = path.extname(filePath).toLowerCase();
         const contentType = contentTypeByExt[ext] ?? 'application/octet-stream';
         res.statusCode = 200;
@@ -267,6 +252,16 @@ export default defineConfig(({ mode }) => {
 
   return {
     base: '/',
+    server: {
+      fs: {
+        // Preserve Vite's default secret-file rules and deny local drafts too.
+        deny: [
+          '.env', '.env.*', '*.{crt,pem}', '**/.git/**',
+          '**/private/**', '**/.private/**',
+          '**/src/data/resume/profiles/generated/**',
+        ],
+      },
+    },
     plugins: [react(), injectStaticHomepageFallback(env), serveResumeExports()],
   };
 });

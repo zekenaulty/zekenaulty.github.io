@@ -1,27 +1,21 @@
 {
-    "id": "not-rocket-science",
-    "title": "Programmer/Analyst",
-    "company": "Not Rocket Science",
-    "location": "Covington, LA",
-    "dates": {
-      "start": "2005-02-01",
-      "end": "2005-10-31"
-    },
-    "summary": "Consulting across law enforcement, logistics, and agribusiness, building C#/ASP.NET/ActionScript solutions with SQL Server backends.",
-    "skillsUsed": [
-      "C#",
-      "ASP.NET",
-      "ActionScript",
-      "SQL Server",
-      "Mobile development",
-      "Inventory/operations workflows",
-      "Client consulting"
-    ],
-    "description": [
-      "Built a C# mobile application for a Sheriff's department to capture and sync field data.",
-      "Delivered full-stack .NET and SQL Server development for Zen-Noh Grain, supporting inventory and operations workflows.",
-      "Created an ActionScript + ASP.NET tracking application for shipments and tug boats with a custom web backend.",
-      "Designed database schemas and service endpoints to keep data consistent across the web and mobile surfaces.",
-      "Worked directly with clients to prioritize features and ship iterations quickly as a consultant."
-    ]
-  }
+  "id": "not-rocket-science",
+  "title": "Programmer/Analyst",
+  "company": "Not Rocket Science",
+  "location": "Covington, LA",
+  "dates": {
+    "start": "2005-02-01",
+    "end": "2005-10-31"
+  },
+  "summary": "Built applications for logistics, agribusiness and law enforcement.",
+  "skillsUsed": [
+    "C#",
+    "ASP.NET",
+    "SQL Server",
+    "ActionScript"
+  ],
+  "description": [
+    "Developed an ASP.NET backend for tracking shipments and tugboats and a C# mobile application for law enforcement.",
+    "Built .NET applications with SQL Server for an agribusiness client."
+  ]
+}

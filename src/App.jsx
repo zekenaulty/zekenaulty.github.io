@@ -1,10 +1,9 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import {
   Container,
   CssBaseline,
   Stack,
   ThemeProvider,
-  Typography,
   createTheme,
 } from '@mui/material';
 import BackgroundLayer from './components/BackgroundLayer.jsx';
@@ -43,22 +42,6 @@ const theme = createTheme({
   },
 });
 
-const formatDateRange = (dates) => {
-  if (!dates) return '';
-  const startYear = dates.start?.slice(0, 4);
-  const endYear = dates.end?.slice(0, 4);
-  return [startYear, endYear].filter(Boolean).join(' - ');
-};
-
-const deriveOtherSkills = (allSkills, primary, secondary) => {
-  const focus = new Set([...primary, ...secondary]);
-  return allSkills
-    .map((s) => s.name ?? s)
-    .filter(Boolean)
-    .filter((name) => !focus.has(name))
-    .slice(0, 30);
-};
-
 const getInitialMatrixState = () => {
   if (typeof window === 'undefined') return true;
   const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
@@ -81,13 +64,8 @@ function App() {
   const [matrixEnabled, setMatrixEnabled] = useState(getInitialMatrixState);
   const [matrixHelperText, setMatrixHelperText] = useState('');
 
-  const { headline, about, experiences, skillsPrimary, skillsSecondary, profile, skills } =
+  const { headline, about, experiences, skillsPrimary, skillsSecondary, profile } =
     useProfileView(selectedProfileId);
-
-  const otherSkills = useMemo(
-    () => deriveOtherSkills(skills, skillsPrimary, skillsSecondary),
-    [skills, skillsPrimary, skillsSecondary],
-  );
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -100,7 +78,7 @@ function App() {
     const isNarrow = typeof window !== 'undefined' && window.innerWidth < 900;
 
     if (prefersReducedMotion || isMobileUA || isNarrow) {
-      setMatrixHelperText('Matrix overlay auto-trimmed on mobile for smoother performance. Toggle it back on anytime.');
+      setMatrixHelperText('Animation is off by default on small screens or with reduced motion.');
     }
   }, []);
 
@@ -113,8 +91,8 @@ function App() {
           <ResumeChat />
         </Suspense>
       )}
-      <HomeIntroSection />
-      <Container maxWidth="lg" sx={{ py: 6, position: 'relative', zIndex: 1, background: 'transparent' }}>
+      <HomeIntroSection headline={headline} />
+      <Container id="resume" tabIndex={-1} maxWidth="lg" sx={{ py: 6, position: 'relative', zIndex: 1, background: 'transparent' }}>
         <Stack spacing={4}>
           <HeaderBar
             name="Zeke Naulty"
@@ -124,25 +102,20 @@ function App() {
           />
 
           <ProfileDropdown
-            profiles={resumeData.profiles.visible ?? resumeData.profiles.all}
+            profiles={resumeData.profiles.visible}
             value={selectedProfileId}
             onChange={setSelectedProfileId}
           />
 
           <ResumeDownloadLinks profileId={profile.id} profileLabel={profile.label} />
 
-          <SummarySection headline={headline} profileLabel={profile.label} paragraphs={about?.paragraphs} />
+          <SummarySection key={profile.id} headline={headline} profileLabel={profile.label} paragraphs={about?.paragraphs} />
 
-          <ExperienceSection
-            profileLabel={profile.label}
-            experiences={experiences}
-            formatDateRange={formatDateRange}
-          />
+          <ExperienceSection experiences={experiences} />
 
           <SkillsSection
             skillsPrimary={skillsPrimary}
             skillsSecondary={skillsSecondary}
-            otherSkills={otherSkills}
           />
         </Stack>
       </Container>

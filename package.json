@@ -12,6 +12,10 @@
     "build:sitemap": "node ./scripts/build-sitemap.js",
     "build:resume-chat-data": "node ./scripts/build-resume-chat-data.js",
     "build:exports": "node ./scripts/build-resume-exports.js",
+    "export:private": "node ./scripts/export-private-resume.js",
+    "check:resume": "node ./scripts/check-resume-pipeline.js",
+    "check:resume-tool": "node ./scripts/check-resume-tool.js",
+    "resume:tool": "node ./scripts/resume-tool.js",
     "generate:tailored-profiles": "node ./scripts/generate-tailored-profiles.js",
     "writing": "node ./scripts/writing-loop.js",
     "writing:init": "node ./scripts/writing-loop.js init",
@@ -20,11 +24,12 @@
     "writing:run": "node ./scripts/writing-loop.js run",
     "writing:test": "node ./scripts/writing-loop.js run --offline --count 2",
     "writing:topics": "node ./scripts/writing-loop.js topics",
-    "build:job": "npm run generate:tailored-profiles && npm run build:exports",
+    "build:job": "node ./scripts/generate-tailored-profiles.js",
     "build:all": "npm run build && npm run build:exports",
     "preview": "vite preview",
-    "predeploy": "npm run build:all",
-    "deploy": "npm run build:all && gh-pages -d dist"
+    "predeploy": "npm test && npm run build:all",
+    "deploy": "gh-pages -d dist",
+    "test": "node --test && npm run check:resume && npm run check:resume-tool"
   },
   "repository": {
     "type": "git",

@@ -1,28 +1,20 @@
 {
-    "id": "hancock-whitney",
-    "title": "Programmer/Analyst I",
-    "company": "Hancock Bank",
-    "location": "Gulfport, MS",
-    "dates": {
-      "start": "2001-01-01",
-      "end": "2001-08-31"
-    },
-    "summary": "Built desktop and web tools in a banking environment using Access/DB2/Argo Data, ASP, validation JavaScript, and SQL Server.",
-    "skillsUsed": [
-      "Access",
-      "DB2",
-      "Argo Data",
-      "ASP",
-      "JavaScript",
-      "SQL Server",
-      "Reporting",
-      "Data access"
-    ],
-    "description": [
-      "Developed desktop applications that pulled from Access and DB2/Argo Data sources for banking teams.",
-      "Implemented reporting and data-access front-ends to surface financial data accurately.",
-      "Built data-driven ASP pages with validation JavaScript for internal web workflows.",
-      "Designed and implemented SQL Server applications to support the web and desktop tools.",
-      "Worked within regulated banking processes to keep data handling reliable and auditable."
-    ]
-  }
+  "id": "hancock-whitney",
+  "title": "Programmer/Analyst I",
+  "company": "Hancock Bank",
+  "location": "Gulfport, MS",
+  "dates": {
+    "start": "2001-01-01",
+    "end": "2001-08-31"
+  },
+  "summary": "Developed internal applications for banking operations.",
+  "skillsUsed": [
+    "DB2",
+    "Access",
+    "SQL Server",
+    "ASP"
+  ],
+  "description": [
+    "Built banking applications and reporting tools using DB2, Access and SQL Server."
+  ]
+}

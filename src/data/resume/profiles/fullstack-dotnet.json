@@ -1,80 +1,56 @@
 {
   "id": "fullstack-dotnet",
-  "label": "Senior Fullstack .NET Developer",
+  "label": "Full-stack .NET",
   "kind": "employer-facing",
   "published": true,
-  "headline": "Senior Fullstack .NET – UI to APIs to Data (C#, ASP.NET MVC/WebAPI, JavaScript, SQL Server/PostgreSQL)",
+  "headline": "Senior Full-Stack .NET Engineer",
   "aboutKey": "about-fullstack-dotnet",
-  "experienceOrder": [
-    "iadvantage",
-    "storable",
-    "pk-promotions",
-    "not-rocket-science",
-    "prestage-farms",
-    "rainmaker",
-    "hancock-whitney"
-  ],
-  "experienceOverrides": {
-    "iadvantage": {
-      "title": "Lead Developer / Azure DevOps",
-      "description": [
-        "Delivered user-defined data models and custom reporting with WebForms/MVC/WebAPI backed by REST OData and SOAP APIs on Oracle.",
-        "Built responsive UIs with CSS, Bootstrap, and AngularJS and supported offline WinForms and Xamarin apps."
-      ]
-    },
-    "storable": {
-      "description": [
-        "Developed .NET WinForms and web applications for insurance products while building backend services in .NET Core with Hangfire, PostgreSQL, SQL Server, and Entity Framework.",
-        "Established unit testing patterns in WinForms and contributed to domain-driven design efforts."
-      ]
-    },
-    "pk-promotions": {
-      "description": [
-        "Built web-based commodity production management, product tracking, and sales/marketing systems.",
-        "Worked across UI and data layers to support business workflows."
-      ]
-    },
-    "not-rocket-science": {
-      "description": [
-        "Delivered full-stack .NET solutions on SQL Server for Zen-Noh Grain and built an ActionScript + ASP.NET tracking application for shipments and tug boats.",
-        "Created a C# mobile app for a Sheriff's department."
-      ]
-    },
-    "rainmaker": {
-      "description": [
-        "Developed components and front-ends in VB6, VB.NET, and ASP (Classic/Web Forms) with Access, InterDev, Flash, and SQL Server.",
-        "Assisted in IT system design for agency clients."
-      ]
-    },
-    "hancock-whitney": {
-      "description": [
-        "Built desktop apps against DB2/Argo Data with reporting and data access front-ends, plus data-driven ASP pages and validation JavaScript.",
-        "Designed and implemented SQL Server applications."
-      ]
-    }
+  "bulletSelection": {
+    "ai-research": [
+      3,
+      1
+    ],
+    "storable": [
+      2,
+      0
+    ],
+    "iadvantage": [
+      5,
+      3,
+      4
+    ],
+    "prestage-farms": [
+      0,
+      3
+    ],
+    "rural-sourcing": [
+      0
+    ],
+    "solid-earth": [
+      1,
+      3
+    ],
+    "not-rocket-science": [
+      0
+    ],
+    "litton-avondale": [
+      0
+    ]
   },
   "skillsPrimary": [
     "C#",
-    "ASP.NET",
-    ".NET Core",
+    "ASP.NET MVC",
+    "Web API",
     "JavaScript",
     "AngularJS",
-    "Bootstrap",
-    "SQL Server",
-    "PostgreSQL",
-    "Full-stack development"
+    "SQL Server"
   ],
   "skillsSecondary": [
-    "Entity Framework",
-    "Azure DevOps",
-    "WinForms",
-    "Web development",
-    "Project management"
-  ],
-  "tags": [
-    "fullstack",
-    "ui",
-    "api",
-    "data"
+    "React",
+    "TypeScript",
+    "PostgreSQL",
+    "Oracle",
+    "SignalR",
+    "Azure DevOps"
   ]
 }

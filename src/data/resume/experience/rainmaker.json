@@ -1,28 +1,21 @@
 {
-    "id": "rainmaker",
-    "title": "Design Consultant",
-    "company": "Rainmaker Advertising & Design",
-    "location": "Biloxi, MS",
-    "dates": {
-      "start": "2001-04-01",
-      "end": "2002-10-31"
-    },
-    "summary": "Outside consultant for a marketing agency, delivering VB6/VB.NET/ASP solutions with Access/SQL Server backends for internal and client-facing tools.",
-    "skillsUsed": [
-      "VB6",
-      "VB.NET",
-      "ASP Classic",
-      "ASP.NET Web Forms",
-      "Microsoft Access",
-      "SQL Server",
-      "InterDev",
-      "Frontend components"
-    ],
-    "description": [
-      "Served as an outside consultant augmenting the agency’s development staff on marketing and internal systems.",
-      "Built components and frontends in VB6, VB.NET, ASP Classic, and ASP.NET Web Forms with Access and SQL Server backends.",
-      "Delivered reporting and data-entry tools tailored to client campaigns and internal operations.",
-      "Coordinated with in-house developers and designers to align functionality with branding and timelines.",
-      "Assisted in IT system design decisions so new work fit within existing infrastructure."
-    ]
-  }
+  "id": "rainmaker",
+  "title": "Design Consultant",
+  "company": "Rainmaker Advertising & Design",
+  "location": "Biloxi, MS",
+  "dates": {
+    "start": "2001-04-01",
+    "end": "2002-10-31"
+  },
+  "summary": "Consulted on internal applications and client systems.",
+  "skillsUsed": [
+    "VB6",
+    "VB.NET",
+    "ASP",
+    "Access",
+    "SQL Server"
+  ],
+  "description": [
+    "Developed desktop and web applications with Visual Basic, ASP, Access and SQL Server."
+  ]
+}
