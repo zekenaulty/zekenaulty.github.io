@@ -1,99 +1,79 @@
-ZEKE NAULTY
-SENIOR .NET BACKEND / MODERNIZATION
-Senior .NET Backend Engineer – Legacy to Modern Backends (C#, .NET Core, SQL Server/PostgreSQL, Azure)
+Zeke Naulty
+Senior .NET Backend Engineer
+Fairhope, Alabama
+https://zekenaulty.github.io/
+https://github.com/zekenaulty
+https://www.linkedin.com/in/zekenaulty/
 
-SUMMARY
--------
-Senior .NET engineer focused on backend services, data flows, and modernization. Comfortable moving legacy workloads toward testable .NET Core/C# services, tightening telemetry, and improving reliability around schedulers, queues, and APIs.
+Senior software engineer with 10+ years of professional .NET experience. I build services and data integrations for applications that have to keep working while they change.
 
-Works close to the database layer (SQL Server, PostgreSQL, Oracle) and cares about shipping incremental improvements without breaking the business.
+My work includes insurance processing at Storable, Oracle data migrations for scientific laboratories and a team effort to consolidate eight or more accounting and inventory modules.
 
-EXPERIENCE
-----------
-Software Engineer II (Backend/Modernization) - Storable
-Jan 2021 - Dec 2022 | Cary, North Carolina, United States
-  - Built and maintained .NET Core services with Hangfire, PostgreSQL, and SQL Server to support insurance auto-protect features.
-  - Kept WinForms and web applications moving by tightening unit test coverage and contributing to early domain-driven design efforts.
+TECHNICAL SKILLS
+C#, .NET Core, ASP.NET Web API, SQL Server, PostgreSQL, Oracle, Entity Framework, Hangfire, Rebus, PL/SQL, Azure DevOps, Integration testing
 
-Lead Developer / Azure DevOps - iAdvantage Software, Inc.
-Feb 2017 - Jan 2021 | Cary, NC
-  - Delivered user-defined data models and custom reporting for GLP-compliant products using WebForms/MVC/WebAPI with REST OData and SOAP APIs on Oracle.
-  - Led service delivery and DevOps practices across .NET, nHibernate, Entity Framework, and PL/SQL.
+INDEPENDENT WORK
 
-Senior Software Developer - Rural Sourcing, Inc.
-Jul 2013 - Feb 2016 | Augusta, Georgia Area
-  - Delivered Microsoft-stack projects for multiple clients, moving between WinForms, ASP.NET, and SQL Server work as engagements required.
-  - Mentored junior and mid-level developers on coding standards, testing habits, and practical estimation.
-  - Planned and tracked sprints, risks, and milestones while keeping stakeholders aligned across simultaneous projects.
-  - Conducted code reviews and production readiness checks to keep releases predictable for consulting clients.
-  - Interviewed and recruited engineers, helping shape hiring rubrics and onboarding practices.
-  - Acted as a hands-on contributor when teams needed extra capacity on backend or desktop features.
+EvoDev  |  2024 - Present
+Independent AI Researcher  |  Fairhope, AL
+- Design and test Agentica, a .NET 10 runtime, with AI coding tools. Tests across five providers check that interrupted streams retain reported usage without signaling success.
+- Built Cognition, a .NET 9 application that checks limits before dispatching work, stores task state with EF Core and publishes completion events through Rebus.
 
-Application Developer / Architect - Solid Earth Inc.
-Dec 2006 - Jan 2011 | Huntsville, AL
-  - Maintained RETS client/server software on Oracle and C# and modernized configurable ASP.NET MLS implementations.
-  - Built a statistics module with deep market analytics and reporting.
+PROFESSIONAL EXPERIENCE
 
-Programmer/Analyst (Modernization) - Prestage Farms
-Jan 2016 - Sep 2016 | Clinton, NC
-  - Led modernization of legacy VB6 accounting and inventory software, replacing reports and delivering a new reporting frontend.
-  - Added bug reporting and ticketing to tighten feedback loops; delivered the project ahead of schedule with Agile practices.
+Storable  |  Feb 2021 - Dec 2022
+Software Engineer II  |  Cary, NC / Remote
+- Built .NET Core services for insurance auto-protection using Hangfire for background jobs and Entity Framework with PostgreSQL and SQL Server.
+- Introduced unit testing patterns for existing WinForms code and taught them to the team.
 
-Programmer/Analyst - Not Rocket Science
-Jan 2005 - Oct 2005 | Covington, LA
-  - Delivered full-stack .NET work on SQL Server for Zen-Noh Grain and built ActionScript + ASP.NET tracking for shipments and tug boats.
-  - Built a C# mobile app for a Sheriff's department.
+iAdvantage Software, Inc.  |  Mar 2017 - Jan 2021
+Lead Developer  |  Cary, NC
+- Designed an Entity Framework layer that selected the correct Oracle schema at sign-in across approximately 27 tenant schemas.
+- Migrated scientific studies between Oracle environments. Mapped worksheet metadata, generated schema changes and remapped references when primary keys changed.
+- Led the move from on-premises hosting to Azure while development and Good Laboratory Practices (GLP) validation continued. Managed builds and releases in Azure DevOps.
 
-Engineering Application Developer - Litton Avondale Inc.
-Feb 1999 - Dec 2000 | New Orleans, LA
-  - Wrote 3D-to-2D code transformations and deployed network applications on the LPD-17 project.
-  - Built error logging/reporting and an IDE for scripting the transforms.
+EvoDev  |  Sep 2016 - Feb 2017
+Independent Contractor
+- Researched and developed desktop and web applications.
 
-SKILLS
-------
-Core:
-  - C#
-  - .NET Core
-  - ASP.NET
-  - Entity Framework
-  - SQL Server
-  - PostgreSQL
-  - Azure DevOps
-  - Hangfire
-  - Legacy modernization
+Prestage Farms  |  Feb 2016 - Sep 2016
+Programmer/Analyst  |  Clinton, NC
+- Led six developers and three QA testers in consolidating eight or more VB6 modules into one WinForms application. Delivered about three months early.
+- Identified recurring VB6 patterns with the team and built tools to convert them to VB.NET while preserving accounting rules.
 
-Supporting:
-  - WinForms
-  - AngularJS
-  - Oracle
-  - OData/SOAP APIs
-  - Project management
+Rural Sourcing, Inc.  |  Aug 2013 - Feb 2016
+Senior Software Developer  |  Augusta, GA
+- Delivered C#, ASP.NET, WinForms and SQL Server applications for multiple clients. Estimated work and coordinated project milestones.
 
-Other:
-  - Agile Methodologies
-  - Bootstrap
-  - Cloud Platforms
-  - Cloud computing (Azure)
-  - CSS
-  - Database Development
-  - Full-stack development
-  - Git
-  - iOS
-  - JavaScript
-  - JIRA
-  - Kanban
-  - Leadership
-  - Mentoring
-  - Microsoft Azure
-  - Microsoft SQL Server
-  - Mobile application development
-  - Problem-solving
-  - Regular Expressions
-  - Software development
-  - Team Building
-  - Team management
-  - Time management
-  - Unified Modeling Language (UML)
-  - Visual Basic .NET
-  - Web development
-  - Xamarin Forms
+EvoDev  |  Jan 2011 - Jul 2013
+Independent Contractor
+- Researched and developed desktop and web applications.
+
+Solid Earth Inc.  |  Jan 2007 - Jan 2011
+Application Developer/Architect  |  Huntsville, AL
+- Built a C# RETS client and server. The client read listing metadata, generated Oracle staging tables and mapped data into production using up to 12 concurrent tasks.
+- Used XML configuration to customize ASP.NET sites for individual multiple listing services without recompiling.
+
+Not Rocket Science  |  Feb 2005 - Oct 2005
+Programmer/Analyst  |  Covington, LA
+- Developed an ASP.NET backend for tracking shipments and tugboats and a C# mobile application for law enforcement.
+
+PK Promotions  |  Jun 2004 - Jan 2005
+Web Developer/Consultant  |  Biloxi, MS
+- Built ASP and SQL Server tools for tracking orders, production and product changes.
+
+Rainmaker Advertising & Design  |  Apr 2001 - Oct 2002
+Design Consultant  |  Biloxi, MS
+- Developed desktop and web applications with Visual Basic, ASP, Access and SQL Server.
+
+Hancock Bank  |  Jan 2001 - Aug 2001
+Programmer/Analyst I  |  Gulfport, MS
+- Built banking applications and reporting tools using DB2, Access and SQL Server.
+
+Litton Avondale Inc.  |  Mar 1999 - Dec 2000
+Engineering Application Developer  |  New Orleans, LA
+- Built a scripting environment for converting 3D shipbuilding geometry into 2D drawings.
+
+Computer Specialist  |  Mar 1999 - Mar 2000
+Technician/Programmer  |  Bay St. Louis, MS
+- Repaired PCs and developed small business applications.
