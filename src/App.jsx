@@ -7,6 +7,7 @@ import {
   ThemeProvider,
   createTheme,
 } from '@mui/material';
+import './components/portfolio.css';
 import { workSamples } from './data/resume/workSamples.js';
 import BackgroundLayer from './components/BackgroundLayer.jsx';
 import ProfileDropdown from './components/ProfileDropdown.jsx';
@@ -15,6 +16,7 @@ import HeaderBar from './components/HeaderBar.jsx';
 import SummarySection from './components/SummarySection.jsx';
 import ExperienceSection from './components/ExperienceSection.jsx';
 import SkillsSection from './components/SkillsSection.jsx';
+import CaseStudies from './components/CaseStudies.jsx';
 import HomeIntroSection from './components/HomeIntroSection.jsx';
 import { CHAT_ENABLED } from './siteConfig.js';
 import { useProfileView } from './hooks/useProfileView.js';
@@ -63,24 +65,19 @@ function App() {
   const [selectedProfileId, setSelectedProfileId] = useState(
     resumeData.profiles.defaultProfileId,
   );
-  const [matrixEnabled, setMatrixEnabled] = useState(getInitialMatrixState);
-  const [matrixHelperText, setMatrixHelperText] = useState('');
+  const [matrixDefault] = useState(getInitialMatrixState);
+  const [matrixEnabled, setMatrixEnabled] = useState(matrixDefault);
+  const matrixHelperText = matrixDefault
+    ? ''
+    : 'Animation is off by default on small screens or with reduced motion.';
 
   const { headline, about, experiences, skillsPrimary, skillsSecondary, profile } =
     useProfileView(selectedProfileId);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
-    const isMobileUA =
-      typeof navigator !== 'undefined' &&
-      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobi/i.test(
-        navigator.userAgent,
-      );
-    const isNarrow = typeof window !== 'undefined' && window.innerWidth < 900;
-
-    if (prefersReducedMotion || isMobileUA || isNarrow) {
-      setMatrixHelperText('Animation is off by default on small screens or with reduced motion.');
+    const target = window.location.hash.slice(1);
+    if (target === 'case-studies' || target === 'resume') {
+      document.getElementById(target)?.scrollIntoView();
     }
   }, []);
 
@@ -94,7 +91,7 @@ function App() {
         </Suspense>
       )}
       <HomeIntroSection headline={headline} />
-      <Container id="resume" tabIndex={-1} maxWidth="lg" sx={{ py: 6, position: 'relative', zIndex: 1, background: 'transparent' }}>
+      <Container component="main" id="resume" tabIndex={-1} maxWidth="lg" sx={{ py: 6, position: 'relative', zIndex: 1, background: 'transparent' }}>
         <Stack spacing={4}>
           <HeaderBar
             name="Zeke Naulty"
@@ -129,6 +126,7 @@ function App() {
           />
         </Stack>
       </Container>
+      <CaseStudies />
     </ThemeProvider>
   );
 }

@@ -6,7 +6,7 @@ function ExperienceSection({ experiences }) {
       <Typography variant="overline" color="primary.light">
         Experience
       </Typography>
-      <Typography variant="h5" gutterBottom>
+      <Typography variant="h5" component="h2" gutterBottom>
         Work history
       </Typography>
       <Stack spacing={2.5}>

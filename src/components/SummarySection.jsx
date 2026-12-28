@@ -11,7 +11,7 @@ function SummarySection({ headline, profileLabel, paragraphs = [] }) {
       <Typography variant="overline" color="primary.light">
         Summary - {profileLabel}
       </Typography>
-      <Typography variant="h5" gutterBottom>
+      <Typography variant="h5" component="h2" gutterBottom>
         {headline}
       </Typography>
       <Stack spacing={1.25}>

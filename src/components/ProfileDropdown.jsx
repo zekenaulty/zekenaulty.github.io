@@ -23,7 +23,7 @@ function ProfileDropdown({ profiles, value, onChange }) {
           if (!profile) return 'Select profile';
           return (
             <Stack spacing={0.25}>
-              <Typography variant="subtitle2" color="text.secondary">
+              <Typography variant="subtitle2" component="span" color="text.secondary">
                 {profile.label}
               </Typography>
               <Typography variant="body1" component="div" sx={{ fontWeight: 600, lineHeight: 1.2 }}>
@@ -36,7 +36,7 @@ function ProfileDropdown({ profiles, value, onChange }) {
         {profiles.map((profile) => (
           <MenuItem key={profile.id} value={profile.id} divider sx={{ whiteSpace: 'normal' }}>
             <Box>
-              <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+              <Typography variant="subtitle2" component="span" sx={{ fontWeight: 600 }}>
                 {profile.label}
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 420 }}>

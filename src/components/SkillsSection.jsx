@@ -6,7 +6,7 @@ function SkillsSection({ skillsPrimary = [], skillsSecondary = [] }) {
       <Typography variant="overline" color="primary.light">
         Skills
       </Typography>
-      <Typography variant="h5" gutterBottom>
+      <Typography variant="h5" component="h2" gutterBottom>
         Focus areas
       </Typography>
       <Stack spacing={2}>

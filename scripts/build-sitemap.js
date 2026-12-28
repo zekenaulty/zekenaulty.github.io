@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { studies } from '../src/data/portfolio/studies.js';
 import { resumeData } from '../src/data/resume/resumeData.node.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -33,7 +34,7 @@ const orderedProfiles = [
 
 const urls = [
   SITE_URL,
-  toAbsoluteUrl('/coppermine/'),
+  ...studies.map(study => toAbsoluteUrl(study.href)),
   ...orderedProfiles.map((profile) => toAbsoluteUrl(`/resume/${profile.id}/`)),
 ];
 

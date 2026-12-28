@@ -5,7 +5,7 @@ React/Vite single-page resume site (MUI) with multi-profile views, animated intr
 ## What's here
 - Multi-profile resume data (Code Monkey + employer-facing variants) with job summaries, bullets, and job-level skills chips.
 - Background underlay using `assets/backgrounds/new-bg-0028.png`, optional matrix overlay toggle (auto-disabled on mobile/reduced-motion), fade-in loader for the backdrop, and animated intro text (per-character spin-in via anime.js).
-- Sections: intro, profile selector, summary, experience, and skills.
+- The homepage has an introduction, profile selector, summary, experience, skills and case studies.
 - Optional Gemini chat drawer with a sticky top-right toggle (off by default) plus build scripts for resume chat data and four download formats.
 - Resume download links (HTML/PDF/DOCX/TXT) surfaced in the UI; dev server can serve built exports from `dist/resume`.
 
@@ -21,7 +21,7 @@ Run `npm test` for offline checks of the public timeline, private exports, provi
 
 ## Search indexing
 - `public/robots.txt` allows all crawlers and points to `https://zekenaulty.github.io/sitemap.xml`.
-- `public/sitemap.xml` is generated during builds from the homepage, the Coppermine case study and published resume profiles.
+- `public/sitemap.xml` is generated during builds from the homepage, all five case studies and published resume profiles.
 - `vite.config.js` injects crawlable resume content, canonical metadata, JSON-LD, and optional Google Search Console verification into the built homepage.
 - To verify a Search Console URL-prefix property by HTML file, place Google's verification file in `public/` so it deploys at the site root.
 - To verify by meta tag, set `GOOGLE_SITE_VERIFICATION` or `VITE_GOOGLE_SITE_VERIFICATION` in `.env.local` before building. Do not commit the meta tag token.
@@ -86,5 +86,6 @@ Run `npm test` for offline checks of the public timeline, private exports, provi
 
 ## Notes
 - Background image paths use `import.meta.env.BASE_URL` for GitHub Pages compatibility.
-- The intro links to the profile controls, the backend résumé and the [Coppermine case study](public/coppermine/index.html). Matrix toggle lives in the header bar.
+- The introduction links directly to the résumé controls, the case studies below Skills and the backend résumé. The existing matrix toggle lives in the résumé header.
+- The public case studies in `src/data/portfolio/studies.js` feed the homepage, static fallback and sitemap. `scripts/case-study-pages.js` serves new articles during development and generates their standalone HTML at build time. The [Coppermine study](public/coppermine/index.html) keeps its original URL. Profile export links remain separate in `src/data/resume/workSamples.js`.
 - `vite.config.js` injects a build-time static homepage fallback plus JSON-LD so crawlers and non-JavaScript readers can see the default resume content without server-side rendering.

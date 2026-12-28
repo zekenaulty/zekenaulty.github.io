@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
+import { caseStudyPages, escapeHtml, studyIndex } from './scripts/case-study-pages.js';
 import { contact } from './src/data/resume/contact.js';
 import { getProfileView, resumeData } from './src/data/resume/resumeData.node.js';
 
@@ -16,14 +17,6 @@ const contentTypeByExt = {
   '.pdf': 'application/pdf',
   '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 };
-
-const escapeHtml = (value) =>
-  String(value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
 
 const escapeJsonForHtml = (value) =>
   JSON.stringify(value)
@@ -123,19 +116,20 @@ const buildStaticHomepageFallback = () => {
   return `
     <main id="static-profile-content" class="static-profile-content">
       <section>
-        <p class="static-eyebrow">Resume profile</p>
+        <p id="top" class="static-eyebrow">Resume profile</p>
         <h1>Zeke Naulty</h1>
         <h2>${escapeHtml(view.headline)}</h2>
         <p class="static-meta">${escapeHtml(contact.location)} / Remote</p>
-        <nav><a href="#profiles">View résumé</a> &nbsp;
-          <a href="/coppermine/">Coppermine case study</a> &nbsp;
+        <nav aria-label="Portfolio"><a href="#resume">View résumé</a> &nbsp;
+          <a href="#case-studies">Case studies</a> &nbsp;
+          <a href="/resume/backend-modernization/">Backend résumé</a> &nbsp;
           <a href="${escapeHtml(contact.github)}">GitHub</a> &nbsp;
           <a href="${escapeHtml(contact.linkedin)}">LinkedIn</a>
         </nav>
         ${aboutHtml}
       </section>
 
-      <section>
+      <section id="resume">
         <h2 id="profiles">Résumé profiles</h2>
         <ul>${profileLinks}</ul>
       </section>
@@ -149,6 +143,8 @@ const buildStaticHomepageFallback = () => {
         <h2>Focus Areas</h2>
         <ul>${skillList}</ul>
       </section>
+
+      ${studyIndex()}
     </main>
   `;
 };
@@ -263,6 +259,6 @@ export default defineConfig(({ mode }) => {
         ],
       },
     },
-    plugins: [react(), injectStaticHomepageFallback(env), serveResumeExports()],
+    plugins: [react(), caseStudyPages(), injectStaticHomepageFallback(env), serveResumeExports()],
   };
 });

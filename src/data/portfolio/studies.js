@@ -1,0 +1,88 @@
+// Public copy only. Coppermine keeps its original URL, evidence and attribution.
+const agentica = 'https://github.com/zekenaulty/Agentica/blob/96f8b271938018f6915737eae2bf8e07dfca383e';
+
+export const studies = [
+  {
+    slug: 'solid-earth',
+    company: 'Solid Earth',
+    title: 'The listing that outgrew its column',
+    topic: 'Data integration',
+    role: 'Application Developer/Architect · 2007–2011',
+    lead: 'A real estate listing service told my importer how long a field could be. Then it sent a value five times that long.',
+    sections: [
+      ['Where the limit came from',
+        'I built a Windows client that asked each listing service which fields it could supply. The Real Estate Transaction Standard (RETS) gave us a way to get that description from the server.',
+        'My C# client used the description to create local Oracle staging tables. At that point, the incoming listings still looked like the source system’s data. I built a mapping editor to connect those fields to the ones in our existing database. Standard field names gave us a starting point.'],
+      ['Which column should change?',
+        'When the oversized value arrived, the load failed. Oracle was enforcing the limit the listing service itself had supplied.',
+        'I made the importer measure the incoming value, round the required width up and widen the local staging column. That gave us room to hold what the service actually sent. How that field belonged in our production database was still a decision we could make in the mapping editor.'],
+      ['Inspector Gadget',
+        'The client could run up to twelve acquisition or migration tasks at once. I wired a WinForms property grid to the running session so I could inspect the tasks and their settings. I remember it as “Inspector Gadget.”'],
+    ],
+    links: [
+      ['RETS 1.7.2 field definitions, table 11-12', 'https://www.reso.org/wp-content/uploads/dlm_uploads/2016/03/rets_1_7_2.pdf#page=82'],
+      ['Solid Earth in the 2008 WAV Group report', 'https://www.wavgroup.com/wp-content/uploads/2011/05/WAV_Group_2008_Midyear_Technology_Report_Final_new.pdf#page=125'],
+    ],
+  },
+  {
+    slug: 'iadvantage',
+    company: 'iAdvantage Software',
+    title: 'Seven years of studies, and a destination with a history of its own',
+    topic: 'Oracle migration',
+    role: 'Lead Developer · 2017–2021',
+    lead: 'I had roughly seven years of scientific studies to move into another Oracle database. The destination already had about seven years of history of its own.',
+    sections: [
+      ['What did the scientist measure?',
+        'Scientists designed their own worksheets. The application turned those definitions into physical tables and columns. A variable could appear in several notebooks, and a generated column name told me very little about the observation it held.',
+        'You could copy every digit of a measurement correctly and still attach it to the wrong variable.'],
+      ['Start with the worksheet',
+        'I used the worksheet definitions to locate the corresponding variables in the destination. Once I knew where the observations belonged, I corrected the metadata, generated the Oracle schema changes and moved the study data.',
+        'A record could get a new primary key in the process. I had to remap the references that depended on the old key, too. That was how I brought the studies into a system that already had years of its own records.'],
+    ],
+    links: [['How eStudy lets scientists define notebooks and data collection templates', 'https://www.iadvantagesoftware.com/']],
+  },
+  {
+    slug: 'agentica',
+    company: 'Agentica',
+    title: 'The provider finished. The connection failed.',
+    topic: '.NET reliability',
+    role: 'Independent .NET engineering with AI coding tools',
+    lead: 'A model provider sends its last event and reports token usage. The connection drops before the client finishes reading. Did the call succeed? Do we still know how much usage the provider reported?',
+    sections: [
+      ['Two answers for one request',
+        'In Agentica, the client records usage and request details as they arrive. Text still streams to the caller immediately. The client waits until it has finished reading and closing the stream before it announces completion.',
+        'That distinction matters when a connection fails late. We can report a failed delivery and still tell the caller what the provider said about the attempt.'],
+      ['Break the stream after the last event',
+        'One test disconnects after the provider reports seven input tokens. It expects a single request, a failed delivery and seven reported input tokens still on record. Another test appends malformed data after an apparently successful ending. It checks that the caller never received a premature completion event.',
+        'These are controlled tests across six protocol paths in five provider families. The token count comes from a test fixture. A usage report alone can’t tell us what appeared on an invoice.'],
+    ],
+    links: [
+      ['Read the disconnect and malformed-stream tests', agentica + '/Agentica.Clients.Tests/ProviderAttemptRetentionTests.cs#L12-L85'],
+      ['Provider attempt retention design', agentica + '/docs/provider-attempt-retention.md'],
+      ['Agentica pull request #60', 'https://github.com/zekenaulty/Agentica/pull/60'],
+    ],
+  },
+  {
+    slug: 'prestage-farms',
+    company: 'Prestage Farms',
+    title: 'We kept the dot-matrix printers',
+    topic: 'VB6 to .NET',
+    role: 'Programmer/Analyst · 2016',
+    lead: 'The accounting software was getting a new Windows application. The dot-matrix printers still had work to do.',
+    sections: [
+      ['The Hammer',
+        'I led six developers and three testers as we consolidated accounting and inventory applications written in VB6. We worked through the forms one at a time.',
+        'When a fix kept turning up, we’d try a pattern on scratch code. Once we understood it well enough to repeat, we added it to a conversion tool we called the Hammer. We moved shared behavior into a base form and checked the converted screens before handing them to QA.'],
+      ['What the printer already knew',
+        'The control codes we sent to the printer already described how to lay out the report. I used that formatting information for the PDF view too. The report viewer could switch between the PDF, the designer and the raw printer output.',
+        'We delivered a single WinForms application with PDF preview and export. People who needed the original printed report could still get it.'],
+    ],
+  },
+  {
+    slug: 'coppermine',
+    company: 'Coppermine',
+    topic: 'Visual testing',
+    title: 'The inventory balanced. The stack disappeared.',
+    href: '/coppermine/',
+  },
+].map(study => ({ ...study, href: study.href ?? '/case-studies/' + study.slug + '/' }));
