@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The provider finished. The connection failed. | Agentica | Zeke Naulty</title>
+  <meta name="description" content="A model provider sends its last event and reports token usage. The connection drops before the client finishes reading. Did the call succeed? Do we still know how much usage the provider reported?">
+  <link rel="canonical" href="https://zekenaulty.github.io/case-studies/agentica/">
+  <link rel="stylesheet" href="/case-studies/article.css">
+</head>
+<body>
+  <nav aria-label="Portfolio"><a href="/#case-studies">← Case studies</a><a href="/">Zeke Naulty</a></nav>
+  <main>
+    <div class="kicker">Agentica / .NET reliability</div>
+    <h1>The provider finished. The connection failed.</h1>
+    <p class="role">Independent .NET engineering with AI coding tools</p>
+    <p class="lead">A model provider sends its last event and reports token usage. The connection drops before the client finishes reading. Did the call succeed? Do we still know how much usage the provider reported?</p>
+    
+    <h2>Two answers for one request</h2>
+<p>In Agentica, the client records usage and request details as they arrive. Text still streams to the caller immediately. The client waits until it has finished reading and closing the stream before it announces completion.</p>
+<p>That distinction matters when a connection fails late. We can report a failed delivery and still tell the caller what the provider said about the attempt.</p>
+<h2>Break the stream after the last event</h2>
+<p>One test disconnects after the provider reports seven input tokens. It expects a single request, a failed delivery and seven reported input tokens still on record. Another test appends malformed data after an apparently successful ending. It checks that the caller never received a premature completion event.</p>
+<p>These are controlled tests across six protocol paths in five provider families. The token count comes from a test fixture. A usage report alone can’t tell us what appeared on an invoice.</p>
+    <aside><h2>Further reading</h2><ul><li><a href="https://github.com/zekenaulty/Agentica/blob/96f8b271938018f6915737eae2bf8e07dfca383e/Agentica.Clients.Tests/ProviderAttemptRetentionTests.cs#L12-L85">Read the disconnect and malformed-stream tests</a></li>
+<li><a href="https://github.com/zekenaulty/Agentica/blob/96f8b271938018f6915737eae2bf8e07dfca383e/docs/provider-attempt-retention.md">Provider attempt retention design</a></li>
+<li><a href="https://github.com/zekenaulty/Agentica/pull/60">Agentica pull request #60</a></li></ul></aside>
+  </main>
+  <footer><a href="/#case-studies">All case studies</a>
+    <a href="/case-studies/prestage-farms/">Next · Prestage Farms →</a></footer>
+</body>
+</html>

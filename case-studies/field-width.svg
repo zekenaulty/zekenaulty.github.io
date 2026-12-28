@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368 202" fill="none" role="img" aria-labelledby="title">
+  <title id="title">The incoming field was five times its declared length</title>
+  <defs>
+    <linearGradient id="front" x2="0" y2="1">
+      <stop stop-color="#458dec" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#183f89" stop-opacity=".68"/>
+    </linearGradient>
+    <linearGradient id="top" x2=".4" y2="1">
+      <stop stop-color="#3a77cf" stop-opacity=".56"/>
+      <stop offset="1" stop-color="#76c1ff" stop-opacity=".65"/>
+    </linearGradient>
+    <linearGradient id="bright" x2=".15" y2="1">
+      <stop stop-color="#ffe7ac"/>
+      <stop offset="1" stop-color="#fa955f"/>
+    </linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r=".9" fill="#739fea" opacity=".38"/>
+    </pattern>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 6L6 0M-3 3L3-3M3 9L9 3" stroke="#a7d3ff" stroke-opacity=".4" stroke-width=".9"/>
+    </pattern>
+  </defs>
+  <rect width="368" height="202" fill="url(#dots)"/>
+  <g stroke="#709ddb" stroke-opacity=".62" stroke-width="1">
+    <path d="M8 14V2m-6 6h12m346 6V2m-6 6h12M8 186v12m-6-6h12m346-6v12m-6-6h12"/>
+    <path d="M37 70V37M93 70V37M37 116v42m280-42v42" stroke-dasharray="3 3"/>
+  </g>
+  <g stroke-linejoin="round" stroke-width="1.3">
+    <path d="M37 79H317V119H37Z" fill="url(#front)" stroke="#95c9ff"/>
+    <path d="M37 79l19-17h280l-19 17Z" fill="url(#top)" stroke="#95c9ff"/>
+    <path d="M317 79l19-17v40l-19 17Z" fill="#13417e" stroke="#95c9ff"/>
+    <path d="M93 79H317V119H93Z" fill="url(#hatch)"/>
+    <path d="M149 119V79l19-17m37 57V79l19-17m37 57V79l19-17" stroke="#9bd1ff"/>
+    <path d="M37 79h56v40H37Z" stroke="#ffe9af" fill="url(#bright)"/>
+    <path d="M37 79l19-17h56L93 79Z" fill="#ffdfa1" stroke="#fff1c7"/>
+  </g>
+  <path d="M37 48H93m-56-5v10m56-10v10" stroke="#ffca91" stroke-width="1.4"/>
+  <path d="M37 146H317m0-5v10m-280-10v10" stroke="#9ecfff" stroke-width="1.4"/>
+  <g font-family="Consolas, monospace" font-size="14" font-weight="bold">
+    <text x="37" y="32" fill="#ffd69d">Declared · 1×</text>
+    <text x="177" y="177" fill="#b6dbff" text-anchor="middle">Received · 5×</text>
+  </g>
+</svg>

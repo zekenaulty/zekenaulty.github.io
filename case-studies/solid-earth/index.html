@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The listing that outgrew its column | Solid Earth | Zeke Naulty</title>
+  <meta name="description" content="A real estate listing service told my importer how long a field could be. Then it sent a value five times that long.">
+  <link rel="canonical" href="https://zekenaulty.github.io/case-studies/solid-earth/">
+  <link rel="stylesheet" href="/case-studies/article.css">
+</head>
+<body>
+  <nav aria-label="Portfolio"><a href="/#case-studies">← Case studies</a><a href="/">Zeke Naulty</a></nav>
+  <main>
+    <div class="kicker">Solid Earth / Data integration</div>
+    <h1>The listing that outgrew its column</h1>
+    <p class="role">Application Developer/Architect · 2007–2011</p>
+    <p class="lead">A real estate listing service told my importer how long a field could be. Then it sent a value five times that long.</p>
+    <img width="368" height="202" src="/case-studies/field-width.svg" alt="The declared field width covers one fifth of the incoming value.">
+    <h2>Where the limit came from</h2>
+<p>I built a Windows client that asked each listing service which fields it could supply. The Real Estate Transaction Standard (RETS) gave us a way to get that description from the server.</p>
+<p>My C# client used the description to create local Oracle staging tables. At that point, the incoming listings still looked like the source system’s data. I built a mapping editor to connect those fields to the ones in our existing database. Standard field names gave us a starting point.</p>
+<h2>Which column should change?</h2>
+<p>When the oversized value arrived, the load failed. Oracle was enforcing the limit the listing service itself had supplied.</p>
+<p>I made the importer measure the incoming value, round the required width up and widen the local staging column. That gave us room to hold what the service actually sent. How that field belonged in our production database was still a decision we could make in the mapping editor.</p>
+<h2>Inspector Gadget</h2>
+<p>The client could run up to twelve acquisition or migration tasks at once. I wired a WinForms property grid to the running session so I could inspect the tasks and their settings. I remember it as “Inspector Gadget.”</p>
+    <aside><h2>Further reading</h2><ul><li><a href="https://www.reso.org/wp-content/uploads/dlm_uploads/2016/03/rets_1_7_2.pdf#page=82">RETS 1.7.2 field definitions, table 11-12</a></li>
+<li><a href="https://www.wavgroup.com/wp-content/uploads/2011/05/WAV_Group_2008_Midyear_Technology_Report_Final_new.pdf#page=125">Solid Earth in the 2008 WAV Group report</a></li></ul></aside>
+  </main>
+  <footer><a href="/#case-studies">All case studies</a>
+    <a href="/case-studies/iadvantage/">Next · iAdvantage Software →</a></footer>
+</body>
+</html>
